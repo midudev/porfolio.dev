@@ -58,14 +58,21 @@ const t = useTranslations(Astro.currentLocale)
     document.documentElement.classList.toggle("dark", theme === DARK)
   }
 
+  // The button is persisted across view transitions, so drop the previous
+  // page's listener before adding a new one (otherwise each click toggles twice)
+  let abortController: AbortController | null = null
+
   document.addEventListener('astro:page-load', () => {
     applyTheme(getTheme())
+
+    abortController?.abort()
+    abortController = new AbortController()
 
     document.getElementById("theme-toggle-btn")?.addEventListener("click", () => {
       const newTheme: Theme = getTheme() === DARK ? LIGHT : DARK
       localStorage.setItem(THEME_STORAGE_KEY, newTheme)
       applyTheme(newTheme)
-    })
+    }, { signal: abortController.signal })
   })
 
   document.addEventListener('astro:after-swap', () => {
