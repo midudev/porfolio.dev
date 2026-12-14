@@ -90,8 +90,8 @@ export async function fetchSponsors(): Promise<Sponsor[]> {
       }))
 
     if (fetched.length > 0) {
-      // Save to cache (fire-and-forget)
-      kvPut(CACHE_KEY, { sponsors: fetched, fetchedAt: Date.now() } satisfies CachedSponsors).catch(() => {})
+      // Await the write: a Worker cancels pending fetches once the response is sent
+      await kvPut(CACHE_KEY, { sponsors: fetched, fetchedAt: Date.now() } satisfies CachedSponsors).catch(() => {})
     }
 
     return fetched.length > 0 ? fetched : FALLBACK_SPONSORS
