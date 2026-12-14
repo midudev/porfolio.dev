@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config'
+import { defineConfig, envField } from 'astro/config'
 import tailwindcss from "@tailwindcss/vite"
 import cloudflare from "@astrojs/cloudflare"
 import sitemap from "@astrojs/sitemap"
@@ -6,6 +6,19 @@ import sitemap from "@astrojs/sitemap"
 export default defineConfig({
   output: 'server',
   adapter: cloudflare(),
+  // Read at runtime from the Worker's secrets (.dev.vars in dev), never inlined at build
+  env: {
+    schema: {
+      GITHUB_CLIENT_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
+      GITHUB_CLIENT_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+      GITHUB_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CLOUDFLARE_API_TOKEN: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CLOUDFLARE_ACCOUNT_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CLOUDFLARE_ZONE_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
+      CLOUDFLARE_KV_NAMESPACE_ID: envField.string({ context: 'server', access: 'secret', optional: true }),
+      JWT_SECRET: envField.string({ context: 'server', access: 'secret', optional: true }),
+    },
+  },
   vite: { plugins: [tailwindcss()] },
   trailingSlash: 'never',
   i18n: {

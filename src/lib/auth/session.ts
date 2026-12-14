@@ -1,11 +1,14 @@
 import { SignJWT, jwtVerify } from 'jose'
+import { JWT_SECRET } from 'astro:env/server'
 import type { SessionPayload } from '../types'
 
 const COOKIE_NAME = 'session'
 const MAX_AGE = 60 * 60 * 24 * 30 // 30 days
 
 function getSecret() {
-  return new TextEncoder().encode(import.meta.env.JWT_SECRET)
+  // Never sign or verify sessions with an empty key
+  if (!JWT_SECRET) throw new Error('JWT_SECRET is not set')
+  return new TextEncoder().encode(JWT_SECRET)
 }
 
 export async function createSessionToken(payload: SessionPayload): Promise<string> {

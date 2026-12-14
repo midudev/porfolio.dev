@@ -1,11 +1,10 @@
 import type { GitHubUser } from '../types'
 
-const CLIENT_ID = import.meta.env.GITHUB_CLIENT_ID
-const CLIENT_SECRET = import.meta.env.GITHUB_CLIENT_SECRET
+import { GITHUB_CLIENT_ID, GITHUB_CLIENT_SECRET } from 'astro:env/server'
 
 export function getAuthorizationUrl(redirectUri: string): string {
   const params = new URLSearchParams({
-    client_id: CLIENT_ID,
+    client_id: GITHUB_CLIENT_ID ?? '',
     redirect_uri: redirectUri,
     scope: 'read:user',
   })
@@ -21,8 +20,8 @@ export async function exchangeCodeForToken(code: string, redirectUri: string): P
       'User-Agent': 'porfolio.dev',
     },
     body: JSON.stringify({
-      client_id: CLIENT_ID,
-      client_secret: CLIENT_SECRET,
+      client_id: GITHUB_CLIENT_ID,
+      client_secret: GITHUB_CLIENT_SECRET,
       code,
       redirect_uri: redirectUri,
     }),

@@ -1,4 +1,5 @@
 import { kvGet, kvPut } from '@/lib/cloudflare/kv'
+import { GITHUB_TOKEN } from 'astro:env/server'
 
 export const SPONSOR_URL = 'https://github.com/sponsors/midudev'
 const CACHE_KEY = 'cache:sponsors'
@@ -61,7 +62,7 @@ export async function fetchSponsors(): Promise<Sponsor[]> {
     // KV unavailable, continue to API
   }
 
-  const token = import.meta.env.GITHUB_TOKEN
+  const token = GITHUB_TOKEN
   if (!token) return FALLBACK_SPONSORS
 
   try {

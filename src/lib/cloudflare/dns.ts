@@ -1,11 +1,11 @@
-const API_TOKEN = import.meta.env.CLOUDFLARE_API_TOKEN
-const ZONE_ID = import.meta.env.CLOUDFLARE_ZONE_ID
+import { CLOUDFLARE_API_TOKEN, CLOUDFLARE_ZONE_ID } from 'astro:env/server'
 
-const baseUrl = `https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/dns_records`
+// Secrets are read per request: the Worker's env is only known at runtime
+const baseUrl = () => `https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/dns_records`
 
 function headers() {
   return {
-    'Authorization': `Bearer ${API_TOKEN}`,
+    'Authorization': `Bearer ${CLOUDFLARE_API_TOKEN}`,
     'Content-Type': 'application/json',
   }
 }
@@ -21,7 +21,7 @@ export async function createDnsRecord(
   target: string,
   recordType: 'CNAME' | 'A',
 ): Promise<{ ok: true; recordId: string } | { ok: false; error: string }> {
-  const res = await fetch(baseUrl, {
+  const res = await fetch(baseUrl(), {
     method: 'POST',
     headers: headers(),
     body: JSON.stringify({
@@ -46,7 +46,7 @@ export async function updateDnsRecord(
   target: string,
   recordType: 'CNAME' | 'A',
 ): Promise<{ ok: true } | { ok: false; error: string }> {
-  const res = await fetch(`${baseUrl}/${recordId}`, {
+  const res = await fetch(`${baseUrl()}/${recordId}`, {
     method: 'PUT',
     headers: headers(),
     body: JSON.stringify({
@@ -68,7 +68,7 @@ export async function updateDnsRecord(
 export async function deleteDnsRecord(
   recordId: string,
 ): Promise<boolean> {
-  const res = await fetch(`${baseUrl}/${recordId}`, {
+  const res = await fetch(`${baseUrl()}/${recordId}`, {
     method: 'DELETE',
     headers: headers(),
   })
