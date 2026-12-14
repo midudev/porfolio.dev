@@ -2,6 +2,7 @@
   "name": "porfolio-dev",
   "type": "module",
   "version": "0.0.1",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
