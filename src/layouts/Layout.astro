@@ -1,115 +1,234 @@
 ---
-import "@fontsource-variable/onest";
-
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import { ViewTransitions } from "astro:transitions";
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import Header from "@/components/common/Header.astro";
+import Footer from "@/components/common/Footer.astro";
+import { useTranslations, getOgLocale, getCanonicalPath, localePath } from "@/i18n/utils";
+import { defaultLocale } from "@/i18n/translations";
 
 interface Props {
   title: string;
-  description: string;
+  description?: string;
+  image?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+  canonical?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
-const { description, title } = Astro.props;
+const SITE_URL = "https://porfolio.dev";
+const locale = Astro.currentLocale ?? defaultLocale;
+const t = useTranslations(locale);
+const DEFAULT_DESCRIPTION = t('layout.defaultDescription');
+
+const {
+  title,
+  description = DEFAULT_DESCRIPTION,
+  image,
+  type = "website",
+  noindex = false,
+  canonical,
+  jsonLd,
+} = Astro.props;
+
+const canonicalURL = canonical
+  ? new URL(canonical, SITE_URL).href
+  : new URL(Astro.url.pathname, SITE_URL).href;
+
+const canonicalPath = getCanonicalPath(Astro.url.pathname);
+const enUrl = new URL(canonicalPath, SITE_URL).href;
+const esUrl = new URL(`/es${canonicalPath === '/' ? '' : canonicalPath}`, SITE_URL).href;
+
+const ogImage = image || `${SITE_URL}/og.png?title=${encodeURIComponent(title)}`;
+const ogLocale = getOgLocale(locale);
+const altOgLocale = locale === 'es' ? 'en_US' : 'es_ES';
+
+const user = Astro.locals.user;
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={locale} class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
-    <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
+
+    <!-- Primary Meta -->
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="midudev" />
+    <link rel="canonical" href={canonicalURL} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- i18n: hreflang -->
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta property="og:site_name" content="porfolio.dev" />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={altOgLocale} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={title} />
+    <meta name="twitter:creator" content="@midudev" />
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#84cc16" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="darkreader-lock" />
-    <ViewTransitions />
+
+    <!-- Early theme init to prevent FOUC -->
+    <script is:inline>
+      ;(function() {
+        var t = localStorage.getItem("theme") || "dark"
+        document.documentElement.classList.toggle("dark", t === "dark")
+      })()
+    </script>
+
+    <!-- JSON-LD Structured Data -->
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
+
+    <ClientRouter />
   </head>
 
-  <body class="relative text-black dark:text-white">
-    <div
-      class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-gray-50 dark:bg-gray-950
-      bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(217,216,255,0.5),rgba(255,255,255,0.9))]
-      dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
-    >
+  <body class="min-h-screen bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 antialiased">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-100 focus:rounded-lg focus:bg-lime-500 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-zinc-900 focus:outline-hidden">
+      {t('layout.skipToContent')}
+    </a>
+
+    <div class="fixed inset-0 -z-10 bg-white dark:bg-zinc-950" aria-hidden="true">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_40%_at_50%_-10%,rgba(163,230,53,0.08),transparent)] dark:bg-[radial-gradient(ellipse_60%_40%_at_50%_-10%,rgba(163,230,53,0.06),transparent)]"></div>
+      <div class="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-size-[16px_16px]"></div>
     </div>
-    <Header />
-    <slot />
+
+    <Header user={user} />
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
     <Footer />
+
     <style is:global>
+      @font-face {
+        font-family: "Geist Mono";
+        src: url("/fonts/GeistMono-Variable.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: "Geist Pixel";
+        src: url("/fonts/GeistPixel-Square.woff2") format("woff2");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
       :root {
         color-scheme: light dark;
       }
 
       html {
-        font-family: "Onest Variable", system-ui, sans-serif;
+        font-family: "Geist Mono", ui-monospace, monospace;
         scroll-behavior: smooth;
       }
 
       body {
-        color: rgba(17, 17, 17, 0.9);
         display: flex;
         flex-direction: column;
         min-height: 100vh;
         overscroll-behavior: none;
       }
 
+      .font-mono {
+        font-family: "Geist Mono", ui-monospace, monospace;
+      }
+
+      .font-pixel {
+        font-family: "Geist Pixel", "Geist Mono", monospace;
+      }
+
+      :focus-visible {
+        outline: 2px solid #a3e635;
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
+        html { scroll-behavior: auto; }
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
         }
       }
 
-      @media (prefers-color-scheme: dark) {
-        body {
-          color: rgba(255, 255, 255, 0.9);
-        }
+      @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
       }
 
-      #header-nav {
-        animation: blur linear both 0.5s;
-        animation-timeline: scroll();
-        animation-range: 0 500px;
+      .animate-fade-in-up {
+        animation: fade-in-up 0.4s ease-out both;
       }
 
-      @keyframes blur {
-        to {
-          backdrop-filter: blur(20px);
-          border-width: 1px;
-          border-color: rgba(0, 0, 0);
-          padding: 0.25rem 0.75rem;
-          display: flex;
-          flex-direction: row;
-          align-items: center;
-          background-color: rgb(229, 229, 229);
-          border-radius: 9999px;
-        }
+      @keyframes slide-up {
+        from { opacity: 0.3; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
       }
 
-      @media (prefers-color-scheme: dark) {
-        @keyframes blur {
-          from {
-            border: 0px;
-          }
-          to {
-            box-shadow:
-              0px 5px 50px -5px rgba(0, 0, 0, 0.1),
-              0px 0px 0 1px rgba(0, 0, 0, 0.3);
-            background: rgba(0, 0, 0, 0.3);
-            backdrop-filter: blur(20px);
-            border-width: 1px;
-            border-color: rgba(0, 0, 0);
-            padding-left: 0.75rem;
-            padding-right: 0.75rem;
-            padding-top: 0.25rem;
-            padding-bottom: 0.25rem;
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            background-color: rgba(0, 0, 0, 0.3);
-            border-radius: 9999px;
-          }
-        }
+      .animate-slide-up {
+        animation: slide-up 0.35s ease-out both;
+      }
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+      }
+
+      @keyframes blink {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0; }
+      }
+
+      @keyframes glow-pulse {
+        0%, 100% { opacity: 0.4; transform: scale(1); }
+        50% { opacity: 0.7; transform: scale(1.05); }
+      }
+
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .animate-blink {
+        animation: blink 1s step-end infinite;
+      }
+
+      .animate-glow-pulse {
+        animation: glow-pulse 4s ease-in-out infinite;
       }
     </style>
   </body>

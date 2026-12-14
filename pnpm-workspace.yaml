@@ -1,0 +1,14 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  workerd: true
+minimumReleaseAgeExclude:
+  - '@cloudflare/build-output-utils@1.0.0'
+  - '@cloudflare/config@1.0.0'
+  - '@cloudflare/runtime-types@1.0.0'
+  - cf@1.0.0
+  - miniflare@5.20261207.0
+  - '@cloudflare/vite-plugin@2.0.0'
+  - '@astrojs/cloudflare@15.0.0'
+  - '@astrojs/vite-plugin-astro@0.1.6'
+  - astro@7.5.1

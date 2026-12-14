@@ -1,0 +1,76 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
+import { breadcrumbJsonLd } from "@/lib/seo";
+
+const jsonLd = breadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Docs", path: "/docs" },
+  { name: "Vercel", path: "/docs/vercel" },
+]);
+---
+
+<Layout title="Vercel — Docs — porfolio.dev" description="Step-by-step guide to connect your porfolio.dev subdomain to a Vercel project. Add your custom domain and configure DNS records easily." jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-16 lg:flex lg:gap-10">
+    <DocsNav current="vercel" />
+
+    <article class="min-w-0 flex-1 max-w-2xl">
+      <div class="animate-fade-in-up">
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Vercel</h1>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-400">
+          Point your porfolio.dev subdomain to a Vercel project.
+        </p>
+      </div>
+
+      <div class="animate-fade-in-up mt-10 space-y-8 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [animation-delay:100ms]">
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Prerequisites</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>A project deployed on Vercel</li>
+            <li>Your porfolio.dev account (sign in with GitHub)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Step 1 — Configure on porfolio.dev</h2>
+          <p class="mb-3">Go to your <a href="/dashboard" class="text-lime-600 dark:text-lime-400 hover:underline">Dashboard</a> and set up:</p>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 font-mono text-xs space-y-2">
+            <div><span class="text-zinc-500">Record type:</span> <span class="text-lime-600 dark:text-lime-400 font-semibold">CNAME</span></div>
+            <div><span class="text-zinc-500">Destination:</span> <span class="text-zinc-900 dark:text-zinc-100">cname.vercel-dns.com</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Step 2 — Add custom domain in Vercel</h2>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li>Go to your project in the <a href="https://vercel.com/dashboard" target="_blank" rel="noopener" class="text-lime-600 dark:text-lime-400 hover:underline">Vercel Dashboard</a></li>
+            <li>Navigate to <strong>Settings → Domains</strong></li>
+            <li>Enter your subdomain:
+              <div class="mt-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 px-4 py-2 font-mono text-xs">
+                yourusername.porfolio.dev
+              </div>
+            </li>
+            <li>Click <strong>"Add"</strong></li>
+            <li>Vercel will verify the DNS configuration. Since you already set the CNAME on porfolio.dev, it should verify automatically.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Step 3 — Wait for verification</h2>
+          <p>Vercel automatically provisions an SSL certificate for your custom domain. This usually takes a few minutes. Once done, your site will be accessible at <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">https://yourusername.porfolio.dev</code>.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Troubleshooting</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Domain verification pending:</strong> DNS propagation can take up to 24 hours. Wait and try verifying again.</li>
+            <li><strong>"Invalid configuration" error:</strong> Make sure the CNAME destination is exactly <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">cname.vercel-dns.com</code> (not your project URL).</li>
+            <li><strong>SSL certificate not provisioning:</strong> This happens if DNS hasn't propagated yet. Wait 15–30 minutes and check again.</li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+  </div>
+</Layout>

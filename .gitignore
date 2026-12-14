@@ -16,6 +16,13 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+.dev.vars
+
+# vercel (legacy)
+.vercel/
+
+# wrangler
+.wrangler/
 
 # macOS-specific files
 .DS_Store
@@ -23,3 +30,8 @@ bun.*
 
 package-lock.json
 pnpm-lock.yaml
+
+.dev.vars*
+!.dev.vars.example
+!.env.example
+.cloudflare/

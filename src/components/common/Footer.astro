@@ -1,0 +1,37 @@
+---
+import PixelHeart from "@/components/ui/PixelHeart.svg";
+import { useTranslations, localePath } from "@/i18n/utils";
+
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
+---
+
+<footer class="relative mt-auto pb-8 pt-8">
+  <div class="mx-auto mb-8 max-w-5xl px-4 sm:px-6" aria-hidden="true">
+    <div class="flex items-center justify-center gap-1.5">
+      <div class="h-px flex-1 bg-zinc-200 dark:bg-zinc-800"></div>
+      <div class="flex gap-1">
+        <div class="size-1 bg-zinc-300 dark:bg-zinc-700"></div>
+        <div class="size-1 bg-lime-400/60"></div>
+        <div class="size-1 bg-zinc-300 dark:bg-zinc-700"></div>
+      </div>
+      <div class="h-px flex-1 bg-zinc-200 dark:bg-zinc-800"></div>
+    </div>
+  </div>
+
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500 dark:text-zinc-500">
+    <span class="flex items-center gap-1.5">
+      {t('footer.madeWith')}
+      <PixelHeart class="size-4 text-red-500" />
+      <span class="sr-only">{t('footer.love')}</span>
+      {t('footer.by')} <a href="https://midu.dev" target="_blank" rel="noopener noreferrer" class="font-medium text-zinc-700 dark:text-zinc-300 transition-colors hover:text-lime-600 dark:hover:text-lime-400">
+        midudev<span class="sr-only"> (opens in new tab)</span>
+      </a>
+    </span>
+    <nav class="flex items-center gap-6" aria-label="Footer">
+      <a href={localePath('/docs', locale)} class="transition-colors hover:text-zinc-900 dark:hover:text-zinc-300">{t('footer.docs')}</a>
+      <a href={localePath('/terms', locale)} class="transition-colors hover:text-zinc-900 dark:hover:text-zinc-300">{t('footer.terms')}</a>
+      <a href={localePath('/report', locale)} class="transition-colors hover:text-zinc-900 dark:hover:text-zinc-300">{t('footer.reportAbuse')}</a>
+    </nav>
+  </div>
+</footer>

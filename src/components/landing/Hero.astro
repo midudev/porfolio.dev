@@ -1,0 +1,146 @@
+---
+import GitHubIcon from "@/components/ui/GitHubIcon.svg";
+import CloudflareLogo from "@/components/ui/CloudflareLogo.svg";
+import FloatingPixels from "./FloatingPixels.astro";
+import AmbientGlow from "./AmbientGlow.astro";
+import { useTranslations, localePath } from "@/i18n/utils";
+
+interface Props {
+  isLoggedIn: boolean;
+}
+const { isLoggedIn } = Astro.props;
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
+---
+
+<section class="relative flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center px-4 pt-16 pb-24 text-center overflow-hidden" aria-labelledby="hero-heading">
+  <AmbientGlow />
+
+  <FloatingPixels />
+
+  <!-- Badge -->
+  <div class="relative">
+    <div class="mb-8 inline-flex items-center gap-2.5 rounded-full border border-lime-500/20 bg-lime-500/5 px-4 py-1.5 font-pixel text-[10px] uppercase tracking-widest text-lime-600 dark:text-lime-400">
+      <span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-lime-400 opacity-75"></span>
+        <span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime-500"></span>
+      </span>
+      {t('hero.badge')}
+    </div>
+  </div>
+
+  <!-- Headline -->
+  <h1 id="hero-heading" class="relative max-w-4xl text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+    {t('hero.titleLine1')}
+    <br />
+    <span class="bg-linear-to-r from-lime-400 via-lime-500 to-green-500 bg-clip-text text-transparent">{t('hero.titleLine2')}</span>
+  </h1>
+
+  <!-- Subtitle -->
+  <p class="animate-slide-up relative mt-6 max-w-md text-base leading-relaxed text-zinc-500 dark:text-zinc-400 [animation-delay:100ms]">
+    Get <strong class="font-pixel text-zinc-800 dark:text-zinc-200">yourname.porfolio.dev</strong> {t('hero.subtitle')}
+    <br class="hidden sm:block" />
+    {t('hero.subtitleLine2')}
+  </p>
+
+  <!-- Terminal domain box -->
+  <div class="animate-slide-up relative mt-10 w-full max-w-lg [animation-delay:200ms]" role="presentation" aria-hidden="true">
+    <div class="group relative">
+      <div class="absolute -inset-1 rounded-2xl bg-linear-to-r from-lime-500/15 via-green-500/10 to-lime-500/15 opacity-60 blur-xl transition-opacity duration-500 group-hover:opacity-100"></div>
+
+      <div class="relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 shadow-2xl shadow-lime-950/20 dark:shadow-lime-950/40">
+        <div class="flex items-center gap-1.5 border-b border-zinc-800/80 px-4 py-2.5">
+          <div class="size-2.5 rounded-full bg-zinc-700 transition-colors group-hover:bg-red-500/80"></div>
+          <div class="size-2.5 rounded-full bg-zinc-700 transition-colors group-hover:bg-yellow-500/80"></div>
+          <div class="size-2.5 rounded-full bg-zinc-700 transition-colors group-hover:bg-green-500/80"></div>
+          <span class="ml-3 font-pixel text-[10px] text-zinc-600">terminal</span>
+        </div>
+        <div class="px-5 py-4 text-sm sm:text-base">
+          <div class="flex items-center">
+            <span class="mr-2 select-none font-pixel text-xs text-lime-400">~&gt;</span>
+            <span class="text-zinc-600">https://</span>
+            <span id="domain-name" class="font-semibold text-lime-400"></span>
+            <span class="text-zinc-400">.porfolio.dev</span>
+            <span class="animate-blink ml-0.5 inline-block h-4 w-[2px] rounded-xs bg-lime-400"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Screen reader alternative for typewriter -->
+  <p class="sr-only" aria-live="polite" id="domain-sr">{t('hero.domainExample')}</p>
+
+  <!-- CTAs -->
+  <div class="animate-slide-up relative mt-8 flex flex-col items-center gap-3 sm:flex-row [animation-delay:300ms]">
+    {isLoggedIn ? (
+      <a href={localePath('/dashboard', locale)} class="inline-flex items-center gap-2 rounded-full bg-lime-500 px-7 py-3 text-sm font-semibold text-zinc-900 shadow-lg shadow-lime-500/25 transition-all duration-200 hover:bg-lime-400 hover:shadow-lime-500/40 hover:-translate-y-0.5 active:translate-y-0">
+        {t('hero.ctaDashboard')}
+        <svg class="size-4" viewBox="0 0 16 16" fill="currentColor" style="image-rendering: pixelated;" aria-hidden="true"><rect x="8" y="2" width="2" height="2" /><rect x="10" y="4" width="2" height="2" /><rect x="0" y="6" width="2" height="2" /><rect x="2" y="6" width="2" height="2" /><rect x="4" y="6" width="2" height="2" /><rect x="6" y="6" width="2" height="2" /><rect x="8" y="6" width="2" height="2" /><rect x="10" y="6" width="2" height="2" /><rect x="12" y="6" width="2" height="2" /><rect x="10" y="8" width="2" height="2" /><rect x="8" y="10" width="2" height="2" /></svg>
+      </a>
+    ) : (
+      <a href="/api/auth/github" class="inline-flex items-center gap-2.5 rounded-full bg-zinc-900 dark:bg-white px-7 py-3 text-sm font-semibold text-white dark:text-zinc-900 shadow-lg shadow-zinc-900/20 dark:shadow-white/10 transition-all duration-200 hover:bg-zinc-700 dark:hover:bg-zinc-200 hover:-translate-y-0.5 active:translate-y-0">
+        <GitHubIcon class="size-5" />
+        {t('hero.ctaClaim')}
+      </a>
+    )}
+  </div>
+
+  <!-- Collaboration -->
+  <div class="animate-slide-up relative mt-10 flex flex-col items-center gap-3 [animation-delay:400ms]">
+    <span class="font-pixel text-[10px] uppercase tracking-widest text-zinc-400 dark:text-zinc-500">{t('hero.collaboration')}</span>
+    <div class="flex items-center gap-6">
+      <a href="https://www.dondominio.com" target="_blank" rel="noopener noreferrer" aria-label="DonDominio" class="opacity-70 transition-opacity hover:opacity-100">
+        <img src="/dondominio.webp" alt="DonDominio" class="h-5 w-auto" loading="lazy" />
+      </a>
+      <span class="text-zinc-300 dark:text-zinc-700" aria-hidden="true">·</span>
+      <a href="https://www.cloudflare.com" target="_blank" rel="noopener noreferrer" aria-label="Cloudflare" class="opacity-70 transition-opacity hover:opacity-100">
+        <CloudflareLogo class="h-7 w-auto" />
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  let typewriterTimeout: ReturnType<typeof setTimeout>;
+
+  document.addEventListener('astro:page-load', () => {
+    clearTimeout(typewriterTimeout);
+
+    const names = ['yourname', 'sarah', 'carlos', 'midu', 'dev', 'portfolio'];
+    const el = document.getElementById('domain-name');
+    const srEl = document.getElementById('domain-sr');
+    if (!el) return;
+
+    let idx = 0;
+    let charIdx = 0;
+    let deleting = false;
+
+    function type() {
+      const current = names[idx];
+      if (!deleting) {
+        el!.textContent = current.slice(0, charIdx + 1);
+        charIdx++;
+        if (charIdx >= current.length) {
+          if (srEl) srEl.textContent = `Example: ${current}.porfolio.dev`;
+          deleting = false;
+          typewriterTimeout = setTimeout(() => { deleting = true; type(); }, 2200);
+          return;
+        }
+        typewriterTimeout = setTimeout(type, 80);
+      } else {
+        el!.textContent = current.slice(0, charIdx);
+        charIdx--;
+        if (charIdx < 0) {
+          deleting = false;
+          charIdx = 0;
+          idx = (idx + 1) % names.length;
+          typewriterTimeout = setTimeout(type, 400);
+          return;
+        }
+        typewriterTimeout = setTimeout(type, 40);
+      }
+    }
+
+    type();
+  });
+</script>

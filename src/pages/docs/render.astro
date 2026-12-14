@@ -1,0 +1,77 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
+import { breadcrumbJsonLd } from "@/lib/seo";
+
+const jsonLd = breadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Docs", path: "/docs" },
+  { name: "Render", path: "/docs/render" },
+]);
+---
+
+<Layout title="Render — Docs — porfolio.dev" description="Step-by-step guide to connect your porfolio.dev subdomain to Render. Add a custom domain to your Render web service or static site." jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-16 lg:flex lg:gap-10">
+    <DocsNav current="render" />
+
+    <article class="min-w-0 flex-1 max-w-2xl">
+      <div class="animate-fade-in-up">
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Render</h1>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-400">
+          Point your porfolio.dev subdomain to a Render service.
+        </p>
+      </div>
+
+      <div class="animate-fade-in-up mt-10 space-y-8 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [animation-delay:100ms]">
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Prerequisites</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>A static site or web service deployed on Render</li>
+            <li>Your porfolio.dev account (sign in with GitHub)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Step 1 — Configure on porfolio.dev</h2>
+          <p class="mb-3">Go to your <a href="/dashboard" class="text-lime-600 dark:text-lime-400 hover:underline">Dashboard</a> and set up:</p>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 font-mono text-xs space-y-2">
+            <div><span class="text-zinc-500">Record type:</span> <span class="text-lime-600 dark:text-lime-400 font-semibold">CNAME</span></div>
+            <div><span class="text-zinc-500">Destination:</span> <span class="text-zinc-900 dark:text-zinc-100">your-service.onrender.com</span></div>
+          </div>
+          <p class="mt-3">Replace <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">your-service</code> with your Render service name. Find it in the Render dashboard — it's the <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">.onrender.com</code> URL.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Step 2 — Add custom domain in Render</h2>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li>Go to your service in the <a href="https://dashboard.render.com" target="_blank" rel="noopener" class="text-lime-600 dark:text-lime-400 hover:underline">Render Dashboard</a></li>
+            <li>Navigate to <strong>Settings → Custom Domains</strong></li>
+            <li>Click <strong>"Add Custom Domain"</strong></li>
+            <li>Enter your subdomain:
+              <div class="mt-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 px-4 py-2 font-mono text-xs">
+                yourusername.porfolio.dev
+              </div>
+            </li>
+            <li>Click <strong>"Save"</strong></li>
+            <li>Render will verify the CNAME and provision an SSL certificate automatically</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Step 3 — Verify</h2>
+          <p>Once the domain status in Render shows a green checkmark, visit <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">https://yourusername.porfolio.dev</code> to confirm.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Troubleshooting</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>"DNS not configured" warning:</strong> DNS propagation may take a few minutes. Render checks automatically — wait and it will verify.</li>
+            <li><strong>Certificate pending:</strong> SSL certificates are provisioned via Let's Encrypt after DNS verification. This can take up to 30 minutes.</li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+  </div>
+</Layout>

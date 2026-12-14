@@ -1,0 +1,81 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import { useTranslations, localePath } from "@/i18n/utils";
+
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
+
+const jsonLd = breadcrumbJsonLd([
+  { name: "Inicio", path: localePath("/", locale) },
+  { name: "Docs", path: localePath("/docs", locale) },
+  { name: "Railway", path: localePath("/docs/railway", locale) },
+]);
+---
+
+<Layout title="Railway — Docs — porfolio.dev" description="Guía paso a paso para conectar tu subdominio de porfolio.dev a Railway. Configura un dominio personalizado para tu despliegue en Railway." jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-16 lg:flex lg:gap-10">
+    <DocsNav current="railway" />
+
+    <article class="min-w-0 flex-1 max-w-2xl">
+      <div class="animate-fade-in-up">
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Railway</h1>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-400">
+          Apunta tu subdominio de porfolio.dev a un despliegue de Railway.
+        </p>
+      </div>
+
+      <div class="animate-fade-in-up mt-10 space-y-8 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [animation-delay:100ms]">
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Requisitos previos</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Un servicio desplegado en Railway con un dominio público</li>
+            <li>Tu cuenta de porfolio.dev (inicia sesión con GitHub)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Paso 1 — Configura en porfolio.dev</h2>
+          <p class="mb-3">Ve a tu <a href={localePath('/dashboard', locale)} class="text-lime-600 dark:text-lime-400 hover:underline">Panel de control</a> y configura:</p>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 font-mono text-xs space-y-2">
+            <div><span class="text-zinc-500">Tipo de registro:</span> <span class="text-lime-600 dark:text-lime-400 font-semibold">CNAME</span></div>
+            <div><span class="text-zinc-500">Destino:</span> <span class="text-zinc-900 dark:text-zinc-100">tu-servicio.up.railway.app</span></div>
+          </div>
+          <p class="mt-3">Encuentra tu dominio de Railway en la sección <strong>Settings → Networking → Public Networking</strong> de tu servicio.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Paso 2 — Añade el dominio personalizado en Railway</h2>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li>Ve a tu servicio en el <a href="https://railway.app/dashboard" target="_blank" rel="noopener" class="text-lime-600 dark:text-lime-400 hover:underline">Panel de Railway</a></li>
+            <li>Haz clic en tu servicio, luego ve a <strong>Settings → Networking</strong></li>
+            <li>En <strong>"Custom Domain"</strong>, haz clic en <strong>"Add Domain"</strong></li>
+            <li>Introduce tu subdominio:
+              <div class="mt-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 px-4 py-2 font-mono text-xs">
+                tuusuario.porfolio.dev
+              </div>
+            </li>
+            <li>Railway mostrará un destino CNAME — puedes ignorarlo ya que el CNAME ya está configurado en porfolio.dev</li>
+            <li>Haz clic en <strong>"Add"</strong> y espera la verificación</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Paso 3 — Verifica</h2>
+          <p>Railway verificará el registro CNAME y aprovisionará un certificado SSL. Esto suele tardar unos minutos. Una vez que el dominio aparezca como "Active", visita <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">https://tuusuario.porfolio.dev</code>.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Solución de problemas</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>La verificación falla:</strong> Asegúrate de que tu servicio tiene la red pública activada (Railway requiere un plan de pago para dominios personalizados).</li>
+            <li><strong>Errores 502:</strong> Tu servicio de Railway podría estar iniciándose o haber fallado. Comprueba los logs de despliegue en el panel de Railway.</li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+  </div>
+</Layout>

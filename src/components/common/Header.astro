@@ -1,0 +1,63 @@
+---
+import ThemeToggle from "@/components/ThemeToggle.astro";
+import PixelHeart from "@/components/ui/PixelHeart.svg";
+import GitHubIcon from "@/components/ui/GitHubIcon.svg";
+import InfoCircle from "@/components/ui/InfoCircle.svg";
+import type { SessionPayload } from "@/lib/types";
+import { useTranslations, localePath, getAlternatePath } from "@/i18n/utils";
+
+interface Props {
+  user?: SessionPayload;
+}
+
+const { user } = Astro.props;
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
+
+const alternate = getAlternatePath(Astro.url.pathname);
+---
+
+<header class="fixed top-0 z-50 w-full border-b border-zinc-200/40 dark:border-zinc-800/40 bg-white/60 dark:bg-zinc-950/60 backdrop-blur-2xl">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <nav class="flex h-16 items-center justify-between" aria-label="Main">
+      <a href={localePath('/', locale)} class="font-pixel text-xl tracking-tight" aria-label="porfolio.dev — Home">
+        porfolio<span class="text-lime-500" aria-hidden="true">&lt;dev/&gt;</span>
+      </a>
+
+      <div class="flex items-center gap-1 sm:gap-2">
+        <a href={localePath('/docs', locale)} class="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm text-zinc-500 dark:text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100">
+          <InfoCircle class="size-4" />
+          {t('header.docs')}
+        </a>
+        <a href="https://github.com/sponsors/midudev" target="_blank" rel="noopener noreferrer" class="group rounded-lg px-2 py-1.5 text-sm text-zinc-500 dark:text-zinc-400 transition-colors hover:text-pink-500 dark:hover:text-pink-400 flex items-center gap-1.5" aria-label={t('header.sponsorAriaLabel')}>
+          <PixelHeart class="size-4 transition-transform group-hover:scale-110" />
+          <span class="hidden sm:inline" aria-hidden="true">{t('header.sponsor')}</span>
+        </a>
+
+        <div class="mx-1 h-4 w-px bg-zinc-200 dark:bg-zinc-800" role="separator" aria-hidden="true"></div>
+
+        <a
+          href={alternate.path}
+          class="rounded-lg px-2 py-1.5 text-xs font-semibold text-zinc-500 dark:text-zinc-400 transition-colors hover:text-zinc-900 dark:hover:text-zinc-100 uppercase tracking-wider"
+          aria-label={t('lang.switchAriaLabel')}
+        >
+          {t('lang.switchTo')}
+        </a>
+
+        <ThemeToggle />
+
+        {user ? (
+          <a href={localePath('/dashboard', locale)} class="flex items-center gap-2 rounded-full border border-zinc-200 dark:border-zinc-800 py-1 pl-1 pr-3 text-sm transition-colors hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-50 dark:hover:bg-zinc-900" aria-label={`Dashboard for ${user.username}`}>
+            <img src={user.avatarUrl} alt="" class="size-6 rounded-full" />
+            <span class="hidden sm:inline">{user.username}</span>
+          </a>
+        ) : (
+          <a href="/api/auth/github" class="flex items-center gap-2 rounded-full bg-zinc-900 dark:bg-white px-4 py-1.5 text-sm font-medium text-white dark:text-zinc-900 transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-200">
+            <GitHubIcon class="size-4" />
+            {t('header.signIn')}
+          </a>
+        )}
+      </div>
+    </nav>
+  </div>
+</header>

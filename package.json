@@ -7,15 +7,26 @@
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "deploy": "cf deploy",
+    "secrets:push": "node -e 'const{execFileSync}=require(\"child_process\");for(const l of require(\"fs\").readFileSync(\".dev.vars\",\"utf8\").trim().split(\"\\n\")){if(!l||l.startsWith(\"#\"))continue;const i=l.indexOf(\"=\");execFileSync(\"cf\",[\"workers\",\"secrets\",\"update\",l.slice(0,i),\"--worker\",\"porfolio-dev\",\"--type\",\"secret_text\"],{input:l.slice(i+1),stdio:[\"pipe\",\"inherit\",\"inherit\"]})}'",
+    "astro": "astro",
+    "generate-types": "cf workers types"
   },
   "dependencies": {
-    "@astrojs/check": "0.5.6",
-    "@astrojs/tailwind": "5.1.0",
-    "@fontsource-variable/onest": "5.0.2",
-    "astro": "4.4.5",
-    "astro-robots-txt": "1.0.0",
-    "tailwindcss": "3.4.1",
-    "typescript": "5.3.3"
+    "@astrojs/check": "0.9.12",
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/sitemap": "^3.7.5",
+    "@cf-wasm/resvg": "^0.4.0",
+    "@cf-wasm/satori": "^0.4.2",
+    "@fontsource-variable/onest": "5.3.1",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.1",
+    "jose": "^6.2.17",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.3",
+    "cf": "^1.1.0"
   }
 }

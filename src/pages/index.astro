@@ -1,50 +1,127 @@
 ---
-import Layout from "@/layouts/Layout.astro"
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/landing/Hero.astro";
+import HowItWorks from "@/components/landing/HowItWorks.astro";
+import Sponsors from "@/components/landing/Sponsors.astro";
+import SubdomainAvailable from "@/components/landing/SubdomainAvailable.astro";
+import { useTranslations } from "@/i18n/utils";
 
-import AboutMe from "@/components/AboutMe.astro"
-import Briefcase from "@/components/icons/Briefcase.astro"
-import CodeIcon from "@/components/icons/Code.astro"
-import Experience from "@/components/Experience.astro"
-import ProfileCheck from "@/components/icons/ProfileCheck.astro"
-import Projects from "@/components/Projects.astro"
-import SectionContainer from "@/components/SectionContainer.astro"
-import Hero from "@/components/Hero.astro"
-import TitleSection from "@/components/TitleSection.astro"
+const t = useTranslations(Astro.currentLocale);
+const { user, subdomain, subdomainAvailable } = Astro.locals;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://porfolio.dev/#website",
+      "url": "https://porfolio.dev",
+      "name": "porfolio.dev",
+      "description": "Free subdomains for developers. Claim yourname.porfolio.dev and point it to your portfolio.",
+      "publisher": { "@id": "https://porfolio.dev/#organization" },
+      "inLanguage": ["en", "es"],
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://porfolio.dev/#organization",
+      "name": "porfolio.dev",
+      "url": "https://porfolio.dev",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://porfolio.dev/og.png",
+      },
+      "sameAs": [
+        "https://github.com/sponsors/midudev",
+        "https://midu.dev",
+      ],
+    },
+    {
+      "@type": "WebApplication",
+      "name": "porfolio.dev",
+      "url": "https://porfolio.dev",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+      },
+      "description": "Free subdomain service for developers. Get yourname.porfolio.dev and connect it to your portfolio site.",
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is porfolio.dev?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "porfolio.dev is a free subdomain service for developers. You get a yourname.porfolio.dev subdomain and point it to your portfolio hosted anywhere — Vercel, Netlify, GitHub Pages, or any other hosting provider.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get a free porfolio.dev subdomain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sign in with your GitHub account, and your GitHub username automatically becomes your subdomain. Then set your destination (where your portfolio is hosted) and you're live in seconds.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "Is porfolio.dev really free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, porfolio.dev is completely free and open source. There are no hidden costs or premium tiers. The project is sustained by community sponsors.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "Which hosting providers work with porfolio.dev?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "porfolio.dev works with any hosting provider that supports custom domains via CNAME or A records, including GitHub Pages, Vercel, Netlify, Cloudflare Pages, Render, Railway, and many more.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "How long does DNS propagation take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "DNS changes typically propagate within a few minutes, but it can take up to 24 hours in some cases. You can verify your setup by visiting your subdomain in your browser.",
+          },
+        },
+      ],
+    },
+  ],
+};
 ---
 
 <Layout
-  title="Porfolio de midudev - Desarrollador y Programador Web con 15 años de experiencia"
-  description="Contrata a midudev para crear tu aplicación web o móvil. Desarrollador Web y Creador de Contenido. Especializado en crear aplicaciones únicas."
+  title={t('index.title')}
+  description={t('index.description')}
+  jsonLd={jsonLd}
 >
-  <main class="px-4">
-    <SectionContainer class="py-16 md:py-36">
-      <Hero>
-    </Hero>
-    </SectionContainer>
-    <div class="space-y-24">
-    <SectionContainer id="experiencia">
-      <TitleSection>
-        <Briefcase class="size-8" />
-        Experiencia laboral
-      </TitleSection>
-      <Experience />
-    </SectionContainer>
-
-    <SectionContainer id="proyectos">
-      <TitleSection>
-        <CodeIcon class="size-7" />
-        Proyectos
-      </TitleSection>
-      <Projects />
-    </SectionContainer>
-
-    <SectionContainer id="sobre-mi">
-      <TitleSection>
-        <ProfileCheck class="size-8" />
-        Sobre mí
-      </TitleSection>
-      <AboutMe />
-    </SectionContainer>
-  </div>
-  </main>
+  {subdomainAvailable && subdomain ? (
+    <SubdomainAvailable subdomain={subdomain} />
+  ) : (
+    <>
+      <Hero isLoggedIn={!!user} />
+      <HowItWorks />
+      <Sponsors server:defer>
+        <section slot="fallback" class="mx-auto max-w-5xl px-4 sm:px-6 py-20">
+          <div class="animate-fade-in-up text-center">
+            <span class="mb-4 block font-pixel text-[10px] uppercase tracking-[0.2em] text-pink-500">{t('sponsors.label')}</span>
+            <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{t('sponsors.title')}</h2>
+            <p class="mt-3 text-zinc-500 dark:text-zinc-400">{t('sponsors.subtitle')}</p>
+          </div>
+          <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+            {Array.from({ length: 6 }).map(() => (
+              <div class="size-12 rounded-full bg-zinc-200 dark:bg-zinc-800 animate-pulse" />
+            ))}
+          </div>
+        </section>
+      </Sponsors>
+    </>
+  )}
 </Layout>

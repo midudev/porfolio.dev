@@ -1,0 +1,50 @@
+---
+import GitHubIcon from "@/components/ui/GitHubIcon.svg";
+import SectionLabel from "@/components/ui/SectionLabel.astro";
+import { useTranslations } from "@/i18n/utils";
+
+const t = useTranslations(Astro.currentLocale);
+
+const linkIcon = `<svg class="size-6" viewBox="0 0 24 24" fill="currentColor" style="image-rendering: pixelated;" aria-hidden="true"><polygon points="16 10 17 10 17 17 16 17 16 18 15 18 15 19 14 19 14 20 13 20 13 21 12 21 12 22 11 22 11 23 5 23 5 22 4 22 4 21 3 21 3 20 2 20 2 19 1 19 1 14 2 14 2 13 3 13 3 12 4 12 4 11 5 11 5 14 4 14 4 15 3 15 3 18 4 18 4 19 5 19 5 20 6 20 6 21 10 21 10 20 11 20 11 19 12 19 12 18 13 18 13 17 14 17 14 16 15 16 15 11 14 11 14 10 13 10 13 9 14 9 14 8 15 8 15 9 16 9 16 10"/><polygon points="23 5 23 10 22 10 22 11 21 11 21 12 20 12 20 13 19 13 19 10 20 10 20 9 21 9 21 6 20 6 20 5 19 5 19 4 18 4 18 3 14 3 14 4 13 4 13 5 12 5 12 6 11 6 11 7 10 7 10 8 9 8 9 13 10 13 10 14 11 14 11 15 10 15 10 16 9 16 9 15 8 15 8 14 7 14 7 7 8 7 8 6 9 6 9 5 10 5 10 4 11 4 11 3 12 3 12 2 13 2 13 1 19 1 19 2 20 2 20 3 21 3 21 4 22 4 22 5 23 5"/></svg>`;
+
+const badgeCheckIcon = `<svg class="size-6" viewBox="0 0 24 24" fill="currentColor" style="image-rendering: pixelated;" aria-hidden="true"><path d="m22,10v-1h-1v-4h-1v-1h-1v-1h-4v-1h-1v-1h-4v1h-1v1h-4v1h-1v1h-1v4h-1v1h-1v4h1v1h1v4h1v1h1v1h4v1h1v1h4v-1h1v-1h4v-1h1v-1h1v-4h1v-1h1v-4h-1Zm-1,4h-1v1h-1v4h-4v1h-1v1h-4v-1h-1v-1h-4v-4h-1v-1h-1v-4h1v-1h1v-4h4v-1h1v-1h4v1h1v1h4v4h1v1h1v4Z"/><polygon points="17 9 17 11 16 11 16 12 15 12 15 13 14 13 14 14 13 14 13 15 12 15 12 16 10 16 10 15 9 15 9 14 8 14 8 13 7 13 7 11 8 11 8 10 9 10 9 11 10 11 10 12 12 12 12 11 13 11 13 10 14 10 14 9 15 9 15 8 16 8 16 9 17 9"/></svg>`;
+
+const steps = [
+  { number: '01', title: t('howItWorks.step1Title'), description: t('howItWorks.step1Desc') },
+  { number: '02', title: t('howItWorks.step2Title'), description: t('howItWorks.step2Desc') },
+  { number: '03', title: t('howItWorks.step3Title'), description: t('howItWorks.step3Desc') },
+];
+---
+
+<section class="mx-auto max-w-5xl px-4 sm:px-6 py-24">
+  <div class="animate-fade-in-up mb-16 text-center">
+    <SectionLabel>{t('howItWorks.label')}</SectionLabel>
+    <h2 class="text-3xl font-bold tracking-tight sm:text-4xl">{t('howItWorks.title')}</h2>
+    <p class="mt-4 text-zinc-500 dark:text-zinc-400">{t('howItWorks.subtitle')}</p>
+  </div>
+
+  <div class="relative">
+    <div class="hidden sm:block absolute top-18 left-[calc(16.67%+1.5rem)] right-[calc(16.67%+1.5rem)] border-t-2 border-dashed border-zinc-200 dark:border-zinc-800/80" aria-hidden="true"></div>
+
+    <div class="grid gap-6 sm:grid-cols-3">
+      {steps.map((step, i) => (
+        <div
+          class="animate-fade-in-up group relative overflow-hidden rounded-2xl border border-zinc-100 dark:border-zinc-800/50 bg-white/60 dark:bg-zinc-900/40 p-8 backdrop-blur-xs transition-all duration-300 hover:border-lime-300/50 dark:hover:border-lime-500/30 hover:shadow-lg hover:shadow-lime-500/3"
+          style={`animation-delay: ${i * 120 + 400}ms`}
+        >
+          <span class="pointer-events-none absolute -top-5 -right-2 select-none font-pixel text-[5rem] leading-none text-zinc-100 transition-colors duration-300 dark:text-zinc-800/40 group-hover:text-lime-100 dark:group-hover:text-lime-900/30" aria-hidden="true">{step.number}</span>
+
+          <div class="relative">
+            <div class="mb-5 flex size-12 items-center justify-center rounded-xl bg-linear-to-br from-lime-50 to-green-50 text-lime-600 ring-1 ring-lime-500/10 dark:from-lime-500/10 dark:to-green-500/10 dark:text-lime-400 dark:ring-lime-500/20">
+              {i === 0 && <GitHubIcon class="size-6" />}
+              {i === 1 && <Fragment set:html={linkIcon} />}
+              {i === 2 && <Fragment set:html={badgeCheckIcon} />}
+            </div>
+            <h3 class="mb-2 text-lg font-semibold">{step.title}</h3>
+            <p class="text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">{step.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

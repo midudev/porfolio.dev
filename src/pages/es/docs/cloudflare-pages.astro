@@ -1,0 +1,82 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import { useTranslations, localePath } from "@/i18n/utils";
+
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
+
+const jsonLd = breadcrumbJsonLd([
+  { name: "Inicio", path: localePath("/", locale) },
+  { name: "Docs", path: localePath("/docs", locale) },
+  { name: "Cloudflare Pages", path: localePath("/docs/cloudflare-pages", locale) },
+]);
+---
+
+<Layout title="Cloudflare Pages — Docs — porfolio.dev" description="Guía paso a paso para conectar tu subdominio de porfolio.dev a Cloudflare Pages. Vincula tu dominio personalizado a tu proyecto de Cloudflare Pages." jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-16 lg:flex lg:gap-10">
+    <DocsNav current="cloudflare-pages" />
+
+    <article class="min-w-0 flex-1 max-w-2xl">
+      <div class="animate-fade-in-up">
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Cloudflare Pages</h1>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-400">
+          Apunta tu subdominio de porfolio.dev a un proyecto de Cloudflare Pages.
+        </p>
+      </div>
+
+      <div class="animate-fade-in-up mt-10 space-y-8 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [animation-delay:100ms]">
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Requisitos previos</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Un proyecto desplegado en Cloudflare Pages</li>
+            <li>Tu cuenta de porfolio.dev (inicia sesión con GitHub)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Paso 1 — Configura en porfolio.dev</h2>
+          <p class="mb-3">Ve a tu <a href={localePath('/dashboard', locale)} class="text-lime-600 dark:text-lime-400 hover:underline">Panel de control</a> y configura:</p>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 font-mono text-xs space-y-2">
+            <div><span class="text-zinc-500">Tipo de registro:</span> <span class="text-lime-600 dark:text-lime-400 font-semibold">CNAME</span></div>
+            <div><span class="text-zinc-500">Destino:</span> <span class="text-zinc-900 dark:text-zinc-100">tu-proyecto.pages.dev</span></div>
+          </div>
+          <p class="mt-3">Reemplaza <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">tu-proyecto</code> con el nombre de tu proyecto en Cloudflare Pages.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Paso 2 — Añade el dominio personalizado en Cloudflare</h2>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li>Ve al <a href="https://dash.cloudflare.com" target="_blank" rel="noopener" class="text-lime-600 dark:text-lime-400 hover:underline">Panel de Cloudflare</a></li>
+            <li>Navega a <strong>Workers & Pages → tu proyecto</strong></li>
+            <li>Ve a la pestaña <strong>"Custom domains"</strong></li>
+            <li>Haz clic en <strong>"Set up a custom domain"</strong></li>
+            <li>Introduce tu subdominio:
+              <div class="mt-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 px-4 py-2 font-mono text-xs">
+                tuusuario.porfolio.dev
+              </div>
+            </li>
+            <li>Haz clic en <strong>"Continue"</strong> y luego en <strong>"Activate domain"</strong></li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Paso 3 — Verifica</h2>
+          <p>Cloudflare puede tardar unos minutos en verificar y activar el dominio personalizado. Una vez que el estado muestre <strong>"Active"</strong>, tu sitio será accesible en <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">https://tuusuario.porfolio.dev</code>.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Solución de problemas</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Error "Domain not yet active":</strong> Cloudflare necesita verificar el CNAME. Espera unos minutos y actualiza la página.</li>
+            <li><strong>Errores de SSL:</strong> Cloudflare Pages proporciona SSL automático. Si ves errores, espera a que el estado del dominio sea "Active".</li>
+            <li><strong>Errores 522/524:</strong> Son errores de timeout del lado de Cloudflare y normalmente se resuelven solos. Si persisten, comprueba el estado del despliegue de tu proyecto en Pages.</li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+  </div>
+</Layout>

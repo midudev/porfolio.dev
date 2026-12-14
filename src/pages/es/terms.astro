@@ -1,0 +1,117 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { useTranslations } from "@/i18n/utils";
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<Layout title={t('terms.title')} description={t('terms.description')}>
+  <div class="mx-auto max-w-2xl px-4 sm:px-6 pt-24 pb-16">
+    <div class="animate-fade-in-up">
+      <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Términos de Servicio</h1>
+      <p class="mt-2 text-zinc-600 dark:text-zinc-400">
+        Bienvenido a porfolio.dev («nosotros», «nos»), un servicio gratuito de subdominios. Al usar nuestro servicio, aceptas los siguientes Términos de Servicio («Términos»). Léelos con atención.
+      </p>
+      <p class="mt-2 text-sm text-zinc-500 dark:text-zinc-500">Last updated: March 23, 2026</p>
+    </div>
+
+    <article class="animate-fade-in-up mt-8 space-y-8 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [animation-delay:100ms]">
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">1. Aceptación de los Términos</h2>
+        <p>Al acceder o usar porfolio.dev, reconoces que has leído y comprendido estos Términos y que aceptas quedar vinculado por ellos. Si no estás de acuerdo, no debes usar porfolio.dev.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">2. Elegibilidad</h2>
+        <p class="mb-3">Para usar porfolio.dev debes:</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>Tener al menos 13 años de edad;</li>
+          <li>Disponer de una cuenta individual de GitHub válida (las cuentas de organización no son elegibles);</li>
+          <li>Usar el servicio únicamente con fines lícitos;</li>
+          <li>Proporcionar información veraz y exacta al registrarte.</li>
+        </ul>
+        <p class="mt-3">Un subdominio por cuenta de GitHub. Tu subdominio será tu nombre de usuario de GitHub. Al usar porfolio.dev, declaras y garantizas que cumples estos requisitos.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">3. Descripción del Servicio</h2>
+        <p>porfolio.dev permite a los usuarios registrar un subdominio bajo el dominio <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">porfolio.dev</code>, apuntándolo al proveedor de alojamiento que elijan mediante registros DNS. Este servicio se ofrece «tal cual», sin garantías de disponibilidad, soporte ni permanencia.</p>
+        <p class="mt-2">Nos reservamos el derecho a denegar cualquier solicitud de registro de subdominio por cualquier motivo.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">4. Actividades Prohibidas</h2>
+        <p class="mb-3">Te comprometes a no usar, intentar usar ni permitir que terceros usen el servicio porfolio.dev ni ninguna infraestructura relacionada para ninguno de los siguientes fines:</p>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li>Actividades ilegales de cualquier tipo;</li>
+          <li>Phishing, fraude o suplantación de identidad;</li>
+          <li>Distribución de malware o software malicioso;</li>
+          <li>Spam o comunicaciones no solicitadas;</li>
+          <li>Promoción de violencia, daño o autolesiones;</li>
+          <li>Acoso, discurso de odio o discriminación;</li>
+          <li>Pornografía o material sexual explícito;</li>
+          <li>Infracción de derechos de autor o marcas, o de cualquier derecho de terceros;</li>
+          <li>Fines comerciales, lucrativos o políticos;</li>
+          <li>Minería de criptomonedas o blockchain;</li>
+          <li>Servicios de proxy, VPN o túneles;</li>
+          <li>Automatización abusiva o degradación del rendimiento del servicio;</li>
+          <li>Cualquier actividad que infrinja los Términos de Servicio de GitHub.</li>
+        </ul>
+        <p class="mt-3">Esta lista no es exhaustiva y puede actualizarse en cualquier momento a nuestra entera discreción. El incumplimiento de esta sección puede dar lugar a la terminación inmediata sin previo aviso.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">5. Propiedad Intelectual</h2>
+        <p>porfolio.dev conserva todos los derechos, titularidad e intereses sobre el dominio «porfolio.dev» y los sistemas e infraestructura asociados.</p>
+        <p class="mt-2">Conservas la titularidad del contenido que alojes en tu subdominio. No obstante, dicho contenido no debe infringir derechos de terceros.</p>
+        <p class="mt-2">Nos concedes permiso para usar tus datos de registro (nombre de usuario de GitHub, ID de GitHub) para operar el servicio.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">6. Terminación del Servicio</h2>
+        <p>Nos reservamos el derecho a suspender o cancelar tu subdominio en cualquier momento y por cualquier motivo, incluido, entre otros, el incumplimiento de estos Términos. La terminación puede producirse sin previo aviso.</p>
+        <p class="mt-2">Los subdominios que permanezcan inactivos (sin destino DNS configurado) durante más de 90 días podrán ser recuperados sin aviso.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">7. Privacidad</h2>
+        <p>No recopilamos ni tratamos datos personales más allá de lo estrictamente necesario para operar el servicio (ID de usuario de GitHub, nombre de usuario y URL del avatar). Estos datos se almacenan en nuestra base de datos y se usan únicamente para la autenticación y la gestión del subdominio.</p>
+        <p class="mt-2">No nos hacemos responsables de brechas de datos o de privacidad derivadas del uso de nuestro servicio. Para consultas relacionadas con la privacidad, contáctanos a través de nuestra <a href="/es/report" class="text-lime-600 dark:text-lime-400 hover:underline">página de reportes</a>.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">8. Reportes de Abuso</h2>
+        <p>Cualquier persona puede denunciar el abuso de un subdominio a través de nuestra <a href="/es/report" class="text-lime-600 dark:text-lime-400 hover:underline">página de reportes</a>. Revisaremos los informes y adoptaremos las medidas oportunas a nuestra discreción, que pueden incluir la suspensión o la eliminación permanente del subdominio.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">9. Descargo de Responsabilidad</h2>
+        <p>El servicio porfolio.dev se presta «tal cual» y «según disponibilidad». No ofrecemos garantías, expresas o implícitas, respecto a la funcionalidad, fiabilidad, disponibilidad o idoneidad del servicio para un fin concreto.</p>
+        <p class="mt-2">En ningún caso porfolio.dev, sus operadores, mantenedores o afiliados serán responsables de daños directos, indirectos, incidentales, especiales, consecuentes o ejemplares, incluidos, entre otros, la pérdida de datos, la pérdida de beneficios, tiempos de inactividad o fallos de resolución DNS, derivados del uso o la imposibilidad de usar el servicio.</p>
+        <p class="mt-2 font-medium text-zinc-900 dark:text-zinc-100">Usas el servicio bajo tu propio riesgo.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">10. Indemnización</h2>
+        <p>Te comprometes a indemnizar, defender y eximir de responsabilidad a porfolio.dev, sus operadores, mantenedores y afiliados frente a cualquier reclamación, pérdida, responsabilidad, daño, coste y gasto (incluidos honorarios legales razonables) derivados o relacionados con tu uso del servicio, el incumplimiento de estos Términos o la vulneración de derechos de terceros.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">11. Ley Aplicable</h2>
+        <p>Estos Términos se regirán e interpretarán de conformidad con la legislación de España, sin tener en cuenta sus normas sobre conflicto de leyes. Cualquier controversia derivada de estos Términos quedará sometida a la jurisdicción exclusiva de los tribunales de España.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">12. Modificación de Términos</h2>
+        <p>Nos reservamos el derecho a actualizar o modificar estos Términos en cualquier momento a nuestra entera discreción. Los cambios surtirán efecto en el momento de su publicación en esta página. El uso continuado del servicio tras cualquier modificación implica la aceptación de los Términos actualizados.</p>
+      </section>
+
+      <section>
+        <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">13. Contacto</h2>
+        <p>Si tienes dudas o inquietudes sobre estos Términos o el servicio, utiliza nuestra <a href="/es/report" class="text-lime-600 dark:text-lime-400 hover:underline">página de reportes</a> o abre un issue en nuestro repositorio de GitHub.</p>
+      </section>
+
+    </article>
+  </div>
+</Layout>

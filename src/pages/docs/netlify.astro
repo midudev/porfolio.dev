@@ -1,0 +1,78 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
+import { breadcrumbJsonLd } from "@/lib/seo";
+
+const jsonLd = breadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Docs", path: "/docs" },
+  { name: "Netlify", path: "/docs/netlify" },
+]);
+---
+
+<Layout title="Netlify — Docs — porfolio.dev" description="Step-by-step guide to connect your porfolio.dev subdomain to Netlify. Set up a custom domain for your Netlify site with CNAME configuration." jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-16 lg:flex lg:gap-10">
+    <DocsNav current="netlify" />
+
+    <article class="min-w-0 flex-1 max-w-2xl">
+      <div class="animate-fade-in-up">
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Netlify</h1>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-400">
+          Point your porfolio.dev subdomain to a Netlify site.
+        </p>
+      </div>
+
+      <div class="animate-fade-in-up mt-10 space-y-8 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [animation-delay:100ms]">
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Prerequisites</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>A site deployed on Netlify</li>
+            <li>Your porfolio.dev account (sign in with GitHub)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Step 1 — Configure on porfolio.dev</h2>
+          <p class="mb-3">Go to your <a href="/dashboard" class="text-lime-600 dark:text-lime-400 hover:underline">Dashboard</a> and set up:</p>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 font-mono text-xs space-y-2">
+            <div><span class="text-zinc-500">Record type:</span> <span class="text-lime-600 dark:text-lime-400 font-semibold">CNAME</span></div>
+            <div><span class="text-zinc-500">Destination:</span> <span class="text-zinc-900 dark:text-zinc-100">your-site-name.netlify.app</span></div>
+          </div>
+          <p class="mt-3">Replace <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">your-site-name</code> with your Netlify site name. You can find it in the Netlify dashboard — it's the <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">.netlify.app</code> URL assigned to your site.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Step 2 — Add custom domain in Netlify</h2>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li>Go to your site in the <a href="https://app.netlify.com" target="_blank" rel="noopener" class="text-lime-600 dark:text-lime-400 hover:underline">Netlify Dashboard</a></li>
+            <li>Navigate to <strong>Domain management → Custom domains</strong></li>
+            <li>Click <strong>"Add a domain"</strong></li>
+            <li>Enter your subdomain:
+              <div class="mt-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 px-4 py-2 font-mono text-xs">
+                yourusername.porfolio.dev
+              </div>
+            </li>
+            <li>Netlify may show a warning about DNS configuration — click <strong>"Verify"</strong> or <strong>"Add domain"</strong> to proceed</li>
+            <li>Netlify will automatically provision an SSL certificate</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Step 3 — Verify</h2>
+          <p>Wait a few minutes for DNS propagation, then visit <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">https://yourusername.porfolio.dev</code> to confirm your site is live.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Troubleshooting</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>"Check DNS configuration" warning:</strong> This means DNS hasn't propagated yet. Wait and try again — Netlify will check periodically.</li>
+            <li><strong>SSL not working:</strong> Netlify provisions certificates via Let's Encrypt. This can take up to 24 hours after DNS propagation.</li>
+            <li><strong>Wrong site showing:</strong> Make sure the CNAME destination matches exactly with the <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">.netlify.app</code> URL of the correct site.</li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+  </div>
+</Layout>

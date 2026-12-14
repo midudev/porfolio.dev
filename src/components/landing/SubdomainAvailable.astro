@@ -1,0 +1,35 @@
+---
+import GitHubIcon from "@/components/ui/GitHubIcon.svg";
+import { useTranslations } from "@/i18n/utils";
+
+interface Props {
+  subdomain: string;
+}
+const { subdomain } = Astro.props;
+const t = useTranslations(Astro.currentLocale);
+---
+
+<section class="flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center px-4 pt-16 pb-24 text-center">
+  <div class="animate-fade-in-up">
+    <div class="mb-8 inline-flex items-center gap-2 rounded-full border border-emerald-200/50 dark:border-emerald-500/20 bg-emerald-50/50 dark:bg-emerald-500/5 px-4 py-1.5 text-sm text-emerald-700 dark:text-emerald-400">
+      <svg class="size-4" viewBox="0 0 16 16" fill="currentColor" style="image-rendering: pixelated;" aria-hidden="true"><rect x="4" y="0" width="2" height="2" /><rect x="6" y="0" width="2" height="2" /><rect x="8" y="0" width="2" height="2" /><rect x="10" y="0" width="2" height="2" /><rect x="2" y="2" width="2" height="2" /><rect x="12" y="2" width="2" height="2" /><rect x="0" y="4" width="2" height="2" /><rect x="10" y="4" width="2" height="2" /><rect x="14" y="4" width="2" height="2" /><rect x="0" y="6" width="2" height="2" /><rect x="8" y="6" width="2" height="2" /><rect x="14" y="6" width="2" height="2" /><rect x="0" y="8" width="2" height="2" /><rect x="4" y="8" width="2" height="2" /><rect x="6" y="8" width="2" height="2" /><rect x="14" y="8" width="2" height="2" /><rect x="0" y="10" width="2" height="2" /><rect x="2" y="10" width="2" height="2" /><rect x="14" y="10" width="2" height="2" /><rect x="2" y="12" width="2" height="2" /><rect x="12" y="12" width="2" height="2" /><rect x="4" y="14" width="2" height="2" /><rect x="6" y="14" width="2" height="2" /><rect x="8" y="14" width="2" height="2" /><rect x="10" y="14" width="2" height="2" /></svg>
+      {t('subdomain.available')}
+    </div>
+  </div>
+
+  <h1 class="animate-fade-in-up text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl [animation-delay:100ms]">
+    <span class="font-mono text-lime-600 dark:text-lime-400">{subdomain}</span><span class="text-zinc-400 dark:text-zinc-600">.porfolio.dev</span>
+  </h1>
+
+  <p class="animate-fade-in-up mt-4 text-lg text-zinc-600 dark:text-zinc-400 [animation-delay:200ms]">
+    {t('subdomain.claimText')}
+  </p>
+
+  <a
+    href="/api/auth/github"
+    class="animate-fade-in-up mt-8 inline-flex items-center gap-2 rounded-full bg-zinc-900 dark:bg-white px-6 py-3 text-sm font-semibold text-white dark:text-zinc-900 shadow-lg transition-all hover:bg-zinc-700 dark:hover:bg-zinc-200 hover:-translate-y-0.5 [animation-delay:300ms]"
+  >
+    <GitHubIcon class="size-5" />
+    {t('subdomain.claimButton')}
+  </a>
+</section>

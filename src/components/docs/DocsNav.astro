@@ -1,0 +1,144 @@
+---
+import GitHubIcon from "@/components/ui/GitHubIcon.svg";
+import VercelIcon from "@/components/ui/VercelIcon.svg";
+import NetlifyIcon from "@/components/ui/NetlifyIcon.svg";
+import CloudflareIcon from "@/components/ui/CloudflareIcon.svg";
+import RenderIcon from "@/components/ui/RenderIcon.svg";
+import RailwayIcon from "@/components/ui/RailwayIcon.svg";
+import { useTranslations, localePath } from "@/i18n/utils";
+
+interface Props {
+  current: string;
+}
+
+const { current } = Astro.props;
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
+
+const iconMap: Record<string, any> = {
+  'github-pages': GitHubIcon,
+  'vercel': VercelIcon,
+  'netlify': NetlifyIcon,
+  'cloudflare-pages': CloudflareIcon,
+  'render': RenderIcon,
+  'railway': RailwayIcon,
+};
+
+const sections = [
+  {
+    title: t('docs.gettingStarted'),
+    items: [
+      { slug: 'index', label: t('docs.quickStart'), href: localePath('/docs', locale) },
+    ],
+  },
+  {
+    title: t('docs.guides'),
+    items: [
+      { slug: 'github-pages', label: 'GitHub Pages', href: localePath('/docs/github-pages', locale) },
+      { slug: 'vercel', label: 'Vercel', href: localePath('/docs/vercel', locale) },
+      { slug: 'netlify', label: 'Netlify', href: localePath('/docs/netlify', locale) },
+      { slug: 'cloudflare-pages', label: 'Cloudflare Pages', href: localePath('/docs/cloudflare-pages', locale) },
+      { slug: 'render', label: 'Render', href: localePath('/docs/render', locale) },
+      { slug: 'railway', label: 'Railway', href: localePath('/docs/railway', locale) },
+      { slug: 'other', label: t('docs.otherServices'), href: localePath('/docs/other', locale) },
+    ],
+  },
+];
+---
+
+<!-- Mobile toggle -->
+<button
+  id="docs-nav-toggle"
+  class="lg:hidden fixed bottom-4 right-4 z-50 flex size-12 items-center justify-center rounded-full bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 shadow-lg"
+  aria-label={t('docs.toggleMenu')}
+  aria-expanded="false"
+  aria-controls="docs-nav"
+>
+  <svg id="menu-icon" class="size-5" viewBox="0 0 16 16" fill="currentColor" style="image-rendering: pixelated;" aria-hidden="true"><rect x="2" y="2" width="2" height="2" /><rect x="4" y="2" width="2" height="2" /><rect x="6" y="2" width="2" height="2" /><rect x="8" y="2" width="2" height="2" /><rect x="10" y="2" width="2" height="2" /><rect x="12" y="2" width="2" height="2" /><rect x="2" y="6" width="2" height="2" /><rect x="4" y="6" width="2" height="2" /><rect x="6" y="6" width="2" height="2" /><rect x="8" y="6" width="2" height="2" /><rect x="10" y="6" width="2" height="2" /><rect x="12" y="6" width="2" height="2" /><rect x="2" y="10" width="2" height="2" /><rect x="4" y="10" width="2" height="2" /><rect x="6" y="10" width="2" height="2" /><rect x="8" y="10" width="2" height="2" /><rect x="10" y="10" width="2" height="2" /><rect x="12" y="10" width="2" height="2" /></svg>
+  <svg id="close-icon" class="hidden size-5" viewBox="0 0 16 16" fill="currentColor" style="image-rendering: pixelated;" aria-hidden="true"><rect x="2" y="2" width="2" height="2" /><rect x="12" y="2" width="2" height="2" /><rect x="4" y="4" width="2" height="2" /><rect x="10" y="4" width="2" height="2" /><rect x="6" y="6" width="2" height="2" /><rect x="8" y="6" width="2" height="2" /><rect x="6" y="8" width="2" height="2" /><rect x="8" y="8" width="2" height="2" /><rect x="4" y="10" width="2" height="2" /><rect x="10" y="10" width="2" height="2" /><rect x="2" y="12" width="2" height="2" /><rect x="12" y="12" width="2" height="2" /></svg>
+</button>
+
+<!-- Overlay -->
+<div id="docs-nav-overlay" class="fixed inset-0 z-30 bg-black/20 backdrop-blur-xs hidden lg:hidden" aria-hidden="true"></div>
+
+<!-- Sidebar -->
+<aside
+  id="docs-nav"
+  class="fixed top-16 left-0 z-40 h-[calc(100vh-4rem)] w-72 -translate-x-full overflow-y-auto border-r border-zinc-100 dark:border-zinc-800/50 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md px-6 py-8 transition-transform lg:sticky lg:translate-x-0 lg:bg-transparent lg:backdrop-blur-none lg:dark:bg-transparent"
+  aria-label="Documentation"
+>
+  <nav class="space-y-8">
+    {sections.map((section) => (
+      <div>
+        <h4 class="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+          {section.title}
+        </h4>
+        <ul class="space-y-0.5">
+          {section.items.map((item) => {
+            const active = current === item.slug;
+            const Icon = iconMap[item.slug];
+            return (
+              <li>
+                <a
+                  href={item.href}
+                  class:list={[
+                    'flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm transition-colors',
+                    active
+                      ? 'bg-lime-50 dark:bg-lime-500/10 text-lime-700 dark:text-lime-400 font-medium'
+                      : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-50 dark:hover:bg-zinc-800/50',
+                  ]}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {Icon && <Icon class="size-4 shrink-0" />}
+                  {item.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    ))}
+  </nav>
+</aside>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const toggle = document.getElementById('docs-nav-toggle');
+    const nav = document.getElementById('docs-nav');
+    const overlay = document.getElementById('docs-nav-overlay');
+    const menuIcon = document.getElementById('menu-icon');
+    const closeIcon = document.getElementById('close-icon');
+
+    if (!toggle || !nav || !overlay || !menuIcon || !closeIcon) return;
+
+    function close() {
+      nav!.classList.add('-translate-x-full');
+      overlay!.classList.add('hidden');
+      menuIcon!.classList.remove('hidden');
+      closeIcon!.classList.add('hidden');
+      toggle!.setAttribute('aria-expanded', 'false');
+    }
+
+    toggle.addEventListener('click', () => {
+      const isOpen = !nav.classList.contains('-translate-x-full');
+      if (isOpen) {
+        close();
+      } else {
+        nav.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+        menuIcon.classList.add('hidden');
+        closeIcon.classList.remove('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    overlay.addEventListener('click', close);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !nav.classList.contains('-translate-x-full')) {
+        close();
+        toggle.focus();
+      }
+    });
+  });
+</script>

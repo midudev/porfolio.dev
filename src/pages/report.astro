@@ -1,0 +1,141 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import { useTranslations } from "@/i18n/utils";
+
+const t = useTranslations(Astro.currentLocale);
+---
+
+<Layout title={t('report.title')} description={t('report.description')}>
+  <div class="mx-auto max-w-xl px-4 sm:px-6 pt-24 pb-16">
+    <div class="animate-fade-in-up mb-8">
+      <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{t('report.heading')}</h1>
+      <p class="mt-2 text-zinc-600 dark:text-zinc-400">
+        {t('report.intro')}
+      </p>
+    </div>
+
+    <form id="report-form" class="animate-fade-in-up space-y-5 rounded-2xl border border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 p-6 [animation-delay:100ms]">
+      <div>
+        <label for="subdomain" class="mb-2 block text-sm font-medium">{t('report.subdomainLabel')}</label>
+        <div class="flex items-center rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 overflow-hidden focus-within:border-lime-500 focus-within:ring-1 focus-within:ring-lime-500 transition-colors">
+          <input
+            type="text"
+            id="subdomain"
+            name="subdomain"
+            required
+            placeholder="username"
+            class="flex-1 bg-transparent px-4 py-3 font-mono text-sm placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:outline-hidden"
+          />
+          <span class="pr-4 text-sm text-zinc-400 dark:text-zinc-600 font-mono">.porfolio.dev</span>
+        </div>
+      </div>
+
+      <div>
+        <label for="reason" class="mb-2 block text-sm font-medium">{t('report.reasonLabel')}</label>
+        <select
+          id="reason"
+          name="reason"
+          required
+          class="w-full appearance-none rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 px-4 py-3 text-sm focus:border-lime-500 focus:outline-hidden focus:ring-1 focus:ring-lime-500 transition-colors"
+        >
+          <option value="">{t('report.selectReason')}</option>
+          <option value="phishing">{t('report.phishing')}</option>
+          <option value="spam">{t('report.spam')}</option>
+          <option value="malware">{t('report.malware')}</option>
+          <option value="inappropriate">{t('report.inappropriate')}</option>
+          <option value="other">{t('report.other')}</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="details" class="mb-2 block text-sm font-medium">{t('report.detailsLabel')}</label>
+        <textarea
+          id="details"
+          name="details"
+          required
+          rows="4"
+          placeholder={t('report.detailsPlaceholder')}
+          class="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 px-4 py-3 text-sm placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:border-lime-500 focus:outline-hidden focus:ring-1 focus:ring-lime-500 transition-colors resize-none"
+        ></textarea>
+      </div>
+
+      <div>
+        <label for="email" class="mb-2 block text-sm font-medium">
+          {t('report.emailLabel')} <span class="font-normal text-zinc-400 dark:text-zinc-500">{t('report.emailOptional')}</span>
+        </label>
+        <input
+          type="email"
+          id="email"
+          name="reporterEmail"
+          placeholder="you@example.com"
+          class="w-full rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-800/50 px-4 py-3 text-sm placeholder:text-zinc-400 dark:placeholder:text-zinc-600 focus:border-lime-500 focus:outline-hidden focus:ring-1 focus:ring-lime-500 transition-colors"
+        />
+        <p class="mt-1.5 text-xs text-zinc-400 dark:text-zinc-500">{t('report.emailHint')}</p>
+      </div>
+
+      <button
+        type="submit"
+        id="submit-btn"
+        class="w-full rounded-xl bg-zinc-900 dark:bg-white px-4 py-3 text-sm font-semibold text-white dark:text-zinc-900 transition-colors hover:bg-zinc-700 dark:hover:bg-zinc-200 disabled:opacity-50 disabled:cursor-not-allowed"
+        data-label-submit={t('report.submit')}
+        data-label-submitting={t('report.submitting')}
+        data-msg-success={t('report.successMessage')}
+        data-msg-network={t('dashboard.networkError')}
+      >
+        {t('report.submit')}
+      </button>
+
+      <div id="form-message" class="hidden rounded-xl p-4 text-sm" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</Layout>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    const form = document.getElementById('report-form') as HTMLFormElement | null;
+    const submitBtn = document.getElementById('submit-btn') as HTMLButtonElement | null;
+    const messageEl = document.getElementById('form-message') as HTMLDivElement | null;
+
+    if (!form || !submitBtn || !messageEl) return;
+
+    const labelSubmit = submitBtn.dataset.labelSubmit || 'Submit report';
+    const labelSubmitting = submitBtn.dataset.labelSubmitting || 'Submitting...';
+    const msgSuccess = submitBtn.dataset.msgSuccess || 'Report submitted.';
+    const msgNetwork = submitBtn.dataset.msgNetwork || 'Network error.';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = labelSubmitting;
+
+      const formData = new FormData(form);
+      try {
+        const res = await fetch('/api/report', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            subdomain: formData.get('subdomain'),
+            reason: formData.get('reason'),
+            details: formData.get('details'),
+            reporterEmail: formData.get('reporterEmail') || undefined,
+          }),
+        });
+        const data = await res.json() as { error?: string };
+        if (!res.ok) {
+          messageEl.textContent = data.error || 'Something went wrong';
+          messageEl.className = 'rounded-xl p-4 text-sm bg-red-50 dark:bg-red-500/5 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-500/20';
+        } else {
+          messageEl.textContent = msgSuccess;
+          messageEl.className = 'rounded-xl p-4 text-sm bg-emerald-50 dark:bg-emerald-500/5 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20';
+          form.reset();
+        }
+      } catch {
+        messageEl.textContent = msgNetwork;
+        messageEl.className = 'rounded-xl p-4 text-sm bg-red-50 dark:bg-red-500/5 text-red-700 dark:text-red-400 border border-red-200 dark:border-red-500/20';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = labelSubmit;
+      }
+    });
+  });
+</script>

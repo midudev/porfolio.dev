@@ -1,0 +1,117 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Hero from "@/components/landing/Hero.astro";
+import HowItWorks from "@/components/landing/HowItWorks.astro";
+import Sponsors from "@/components/landing/Sponsors.astro";
+import SubdomainAvailable from "@/components/landing/SubdomainAvailable.astro";
+import { useTranslations } from "@/i18n/utils";
+
+const t = useTranslations(Astro.currentLocale);
+const { user, subdomain, subdomainAvailable } = Astro.locals;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://porfolio.dev/#website",
+      "url": "https://porfolio.dev",
+      "name": "porfolio.dev",
+      "description": "Subdominios gratis para desarrolladores. Reclama tunombre.porfolio.dev y apúntalo a tu portfolio.",
+      "publisher": { "@id": "https://porfolio.dev/#organization" },
+      "inLanguage": ["en", "es"],
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://porfolio.dev/#organization",
+      "name": "porfolio.dev",
+      "url": "https://porfolio.dev",
+      "logo": { "@type": "ImageObject", "url": "https://porfolio.dev/og.png" },
+      "sameAs": ["https://github.com/sponsors/midudev", "https://midu.dev"],
+    },
+    {
+      "@type": "WebApplication",
+      "name": "porfolio.dev",
+      "url": "https://porfolio.dev/es",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "All",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "description": "Servicio de subdominios gratis para desarrolladores. Obtén tunombre.porfolio.dev y conéctalo a tu sitio de portfolio.",
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es porfolio.dev?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "porfolio.dev es un servicio de subdominios gratuito para desarrolladores. Obtienes un subdominio tunombre.porfolio.dev y lo apuntas a tu portfolio alojado en cualquier lugar — Vercel, Netlify, GitHub Pages o cualquier otro proveedor de hosting.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo obtengo un subdominio de porfolio.dev gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inicia sesión con tu cuenta de GitHub, y tu nombre de usuario de GitHub se convierte automáticamente en tu subdominio. Luego configura tu destino (donde está alojado tu portfolio) y estarás en línea en segundos.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "¿Es porfolio.dev realmente gratis?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí, porfolio.dev es completamente gratuito y open source. No hay costes ocultos ni niveles premium. El proyecto se mantiene gracias a los sponsors de la comunidad.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué proveedores de hosting funcionan con porfolio.dev?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "porfolio.dev funciona con cualquier proveedor de hosting que soporte dominios personalizados a través de registros CNAME o A, incluyendo GitHub Pages, Vercel, Netlify, Cloudflare Pages, Render, Railway y muchos más.",
+          },
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto tarda la propagación DNS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Los cambios de DNS normalmente se propagan en unos minutos, pero puede tardar hasta 24 horas en algunos casos. Puedes verificar tu configuración visitando tu subdominio en el navegador.",
+          },
+        },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title={t('index.title')}
+  description={t('index.description')}
+  jsonLd={jsonLd}
+>
+  {subdomainAvailable && subdomain ? (
+    <SubdomainAvailable subdomain={subdomain} />
+  ) : (
+    <>
+      <Hero isLoggedIn={!!user} />
+      <HowItWorks />
+      <Sponsors server:defer>
+        <section slot="fallback" class="mx-auto max-w-5xl px-4 sm:px-6 py-20">
+          <div class="animate-fade-in-up text-center">
+            <span class="mb-4 block font-pixel text-[10px] uppercase tracking-[0.2em] text-pink-500">{t('sponsors.label')}</span>
+            <h2 class="text-2xl font-bold tracking-tight sm:text-3xl">{t('sponsors.title')}</h2>
+            <p class="mt-3 text-zinc-500 dark:text-zinc-400">{t('sponsors.subtitle')}</p>
+          </div>
+          <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+            {Array.from({ length: 6 }).map(() => (
+              <div class="size-12 rounded-full bg-zinc-200 dark:bg-zinc-800 animate-pulse" />
+            ))}
+          </div>
+        </section>
+      </Sponsors>
+    </>
+  )}
+</Layout>

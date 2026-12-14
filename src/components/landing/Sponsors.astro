@@ -1,0 +1,68 @@
+---
+import { fetchSponsors, SPONSOR_URL } from '@/lib/sponsors';
+import PixelHeart from "@/components/ui/PixelHeart.svg";
+import SectionLabel from "@/components/ui/SectionLabel.astro";
+import { useTranslations } from "@/i18n/utils";
+
+const t = useTranslations(Astro.currentLocale);
+const sponsors = await fetchSponsors();
+---
+
+<section class="mx-auto max-w-5xl px-4 sm:px-6 py-20" aria-labelledby="sponsors-heading">
+  <div class="animate-fade-in-up text-center">
+    <SectionLabel color="text-pink-500">{t('sponsors.label')}</SectionLabel>
+    <h2 id="sponsors-heading" class="text-2xl font-bold tracking-tight sm:text-3xl">{t('sponsors.title')}</h2>
+    <p class="mt-3 text-zinc-500 dark:text-zinc-400">
+      {t('sponsors.subtitle')}
+    </p>
+  </div>
+
+  <div class="mt-10 flex flex-wrap items-center justify-center gap-3" role="list" aria-label="Sponsors">
+    {sponsors.map((sponsor) => (
+      <a
+        href={`https://github.com/${sponsor.username}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`${sponsor.name ?? sponsor.username} (opens GitHub profile in new tab)`}
+        class="group relative"
+        role="listitem"
+      >
+        <img
+          src={sponsor.avatarUrl}
+          alt=""
+          width="48"
+          height="48"
+          loading="lazy"
+          class="size-12 rounded-full ring-2 ring-zinc-100 dark:ring-zinc-800 transition-all group-hover:ring-lime-400 dark:group-hover:ring-lime-500 group-hover:scale-110"
+        />
+        <span class="absolute -bottom-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-zinc-900 dark:bg-zinc-100 px-2 py-0.5 text-xs text-white dark:text-zinc-900 opacity-0 transition-opacity group-hover:opacity-100 pointer-events-none" aria-hidden="true">
+          {sponsor.name ?? sponsor.username}
+        </span>
+      </a>
+    ))}
+
+    <a
+      href={SPONSOR_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={t('sponsors.becomeAriaLabel')}
+      class="group flex size-12 items-center justify-center rounded-full border-2 border-dashed border-zinc-200 dark:border-zinc-800 transition-all hover:border-pink-400 dark:hover:border-pink-500 hover:scale-110"
+      role="listitem"
+    >
+      <svg class="size-5 text-zinc-400 transition-colors group-hover:text-pink-500" viewBox="0 0 24 24" fill="currentColor" style="image-rendering: pixelated;" aria-hidden="true"><polygon points="23 11 23 13 22 13 22 14 14 14 14 22 13 22 13 23 11 23 11 22 10 22 10 14 2 14 2 13 1 13 1 11 2 11 2 10 10 10 10 2 11 2 11 1 13 1 13 2 14 2 14 10 22 10 22 11 23 11"/></svg>
+    </a>
+  </div>
+
+  <div class="mt-8 flex justify-center">
+    <a
+      href={SPONSOR_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 rounded-full border border-pink-200 dark:border-pink-500/20 bg-pink-50/50 dark:bg-pink-500/5 px-5 py-2 text-sm font-medium text-pink-700 dark:text-pink-400 transition-colors hover:bg-pink-100 dark:hover:bg-pink-500/10"
+    >
+      <PixelHeart class="size-4" />
+      {t('sponsors.becomeSponsor')}
+      <span class="sr-only">(opens in new tab)</span>
+    </a>
+  </div>
+</section>

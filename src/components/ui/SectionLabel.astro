@@ -1,0 +1,10 @@
+---
+interface Props {
+  color?: string;
+}
+const { color = 'text-lime-500' } = Astro.props;
+---
+
+<span class:list={["mb-4 block font-pixel text-[10px] uppercase tracking-[0.2em]", color]}>
+  <slot />
+</span>

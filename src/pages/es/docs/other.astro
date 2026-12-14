@@ -1,0 +1,143 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import { useTranslations, localePath } from "@/i18n/utils";
+
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
+
+const jsonLd = breadcrumbJsonLd([
+  { name: "Inicio", path: localePath("/", locale) },
+  { name: "Docs", path: localePath("/docs", locale) },
+  { name: "Otros servicios", path: localePath("/docs/other", locale) },
+]);
+---
+
+<Layout title="Otros servicios — Docs — porfolio.dev" description="Guía genérica para conectar tu subdominio de porfolio.dev a cualquier proveedor de hosting. Funciona con cualquier servicio que soporte dominios personalizados mediante registros CNAME o A." jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-16 lg:flex lg:gap-10">
+    <DocsNav current="other" />
+
+    <article class="min-w-0 flex-1 max-w-2xl">
+      <div class="animate-fade-in-up">
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Otros servicios</h1>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-400">
+          Guía general para conectar tu subdominio de porfolio.dev a cualquier proveedor de hosting.
+        </p>
+      </div>
+
+      <div class="animate-fade-in-up mt-10 space-y-8 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [animation-delay:100ms]">
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Cómo funcionan los dominios personalizados</h2>
+          <p>porfolio.dev crea un registro DNS que apunta tu subdominio a tu proveedor de hosting. Para que esto funcione, tu proveedor de hosting también necesita saber sobre el dominio personalizado para poder servir tu contenido y aprovisionar un certificado SSL.</p>
+          <p class="mt-2">El proceso siempre consta de los mismos dos pasos:</p>
+          <ol class="list-decimal pl-5 space-y-1.5 mt-2">
+            <li>Configurar el registro DNS en porfolio.dev</li>
+            <li>Añadir el dominio personalizado en tu proveedor de hosting</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Usando registros CNAME</h2>
+          <p class="mb-3">La mayoría de proveedores de hosting usan registros CNAME. En tu <a href={localePath('/dashboard', locale)} class="text-lime-600 dark:text-lime-400 hover:underline">Panel de control</a>:</p>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 font-mono text-xs space-y-2">
+            <div><span class="text-zinc-500">Tipo de registro:</span> <span class="text-lime-600 dark:text-lime-400 font-semibold">CNAME</span></div>
+            <div><span class="text-zinc-500">Destino:</span> <span class="text-zinc-900 dark:text-zinc-100">tu-sitio.proveedor.com</span></div>
+          </div>
+          <p class="mt-3">El destino debe ser la URL predeterminada que tu proveedor de hosting asigna a tu sitio (por ejemplo, <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">misitio.proveedor.app</code>).</p>
+          <p class="mt-2">Algunos proveedores usan un destino CNAME dedicado para dominios personalizados en lugar de la URL de tu sitio. Consulta la documentación de tu proveedor para obtener el valor correcto.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Usando registros A</h2>
+          <p class="mb-3">Si tu proveedor de hosting te da una dirección IP en lugar de un nombre de host, usa un registro A:</p>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 font-mono text-xs space-y-2">
+            <div><span class="text-zinc-500">Tipo de registro:</span> <span class="text-lime-600 dark:text-lime-400 font-semibold">A</span></div>
+            <div><span class="text-zinc-500">Destino:</span> <span class="text-zinc-900 dark:text-zinc-100">123.45.67.89</span></div>
+          </div>
+          <p class="mt-3">Los registros A apuntan a una dirección IP específica. Esto es menos común en plataformas de hosting modernas, pero es usado por algunos servicios y servidores propios.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Destinos CNAME comunes por proveedor</h2>
+          <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
+                  <th class="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-100">Proveedor</th>
+                  <th class="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-100">Destino CNAME</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono text-xs">
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Vercel</td>
+                  <td class="px-4 py-3">cname.vercel-dns.com</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Netlify</td>
+                  <td class="px-4 py-3">your-site.netlify.app</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Cloudflare Pages</td>
+                  <td class="px-4 py-3">your-project.pages.dev</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">GitHub Pages</td>
+                  <td class="px-4 py-3">username.github.io</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Render</td>
+                  <td class="px-4 py-3">your-service.onrender.com</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Railway</td>
+                  <td class="px-4 py-3">your-service.up.railway.app</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Fly.io</td>
+                  <td class="px-4 py-3">your-app.fly.dev</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Surge.sh</td>
+                  <td class="px-4 py-3">na-east1.surge.sh</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-sans text-sm">Firebase Hosting</td>
+                  <td class="px-4 py-3">your-project.web.app</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Añadir el dominio personalizado en tu proveedor</h2>
+          <p>Después de configurar el registro DNS en porfolio.dev, ve al panel de tu proveedor de hosting y busca una de estas opciones:</p>
+          <ul class="list-disc pl-5 space-y-1.5 mt-3">
+            <li><strong>"Custom domains"</strong> o <strong>"Domains"</strong> en la configuración</li>
+            <li><strong>"Add a domain"</strong> o <strong>"Connect domain"</strong></li>
+          </ul>
+          <p class="mt-3">Introduce <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">tuusuario.porfolio.dev</code> y guarda. El proveedor verificará el registro CNAME y aprovisionará un certificado SSL automáticamente.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">SSL / HTTPS</h2>
+          <p>La mayoría de los proveedores de hosting modernos aprovisionan automáticamente certificados SSL (normalmente a través de Let's Encrypt) una vez que verifican el registro DNS. Esto suele ocurrir en minutos, pero puede tardar hasta 24 horas.</p>
+          <p class="mt-2">Si tu proveedor no soporta SSL automático, necesitarás configurarlo manualmente o considerar usar un proveedor que lo soporte.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Solución de problemas general</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>El subdominio no resuelve:</strong> La propagación DNS puede tardar hasta 24 horas. Puedes comprobar el estado de la propagación con herramientas como <a href="https://dnschecker.org" target="_blank" rel="noopener" class="text-lime-600 dark:text-lime-400 hover:underline">dnschecker.org</a>.</li>
+            <li><strong>Errores o advertencias de SSL:</strong> Espera a que tu proveedor de hosting aprovisione el certificado. Limpia la caché del navegador e inténtalo de nuevo.</li>
+            <li><strong>Se muestra el sitio incorrecto:</strong> Verifica que el destino CNAME es correcto y que añadiste el dominio personalizado correcto en tu proveedor de hosting.</li>
+            <li><strong>Error "Too many redirects":</strong> Comprueba si el modo SSL de tu proveedor de hosting está configurado correctamente. Algunos proveedores requieren el modo SSL "Full" cuando están detrás de un CNAME.</li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+  </div>
+</Layout>

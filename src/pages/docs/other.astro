@@ -1,0 +1,139 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
+import { breadcrumbJsonLd } from "@/lib/seo";
+
+const jsonLd = breadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Docs", path: "/docs" },
+  { name: "Other services", path: "/docs/other" },
+]);
+---
+
+<Layout title="Other services — Docs — porfolio.dev" description="Generic guide to connect your porfolio.dev subdomain to any hosting provider. Works with any service that supports custom domains via CNAME or A records." jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-16 lg:flex lg:gap-10">
+    <DocsNav current="other" />
+
+    <article class="min-w-0 flex-1 max-w-2xl">
+      <div class="animate-fade-in-up">
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Other services</h1>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-400">
+          General guide for connecting your porfolio.dev subdomain to any hosting provider.
+        </p>
+      </div>
+
+      <div class="animate-fade-in-up mt-10 space-y-8 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [animation-delay:100ms]">
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">How custom domains work</h2>
+          <p>porfolio.dev creates a DNS record that points your subdomain to your hosting provider. For this to work, your hosting provider also needs to know about the custom domain so it can serve your content and provision an SSL certificate.</p>
+          <p class="mt-2">The process is always the same two steps:</p>
+          <ol class="list-decimal pl-5 space-y-1.5 mt-2">
+            <li>Configure the DNS record on porfolio.dev</li>
+            <li>Add the custom domain in your hosting provider</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Using CNAME records</h2>
+          <p class="mb-3">Most hosting providers use CNAME records. On your <a href="/dashboard" class="text-lime-600 dark:text-lime-400 hover:underline">Dashboard</a>:</p>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 font-mono text-xs space-y-2">
+            <div><span class="text-zinc-500">Record type:</span> <span class="text-lime-600 dark:text-lime-400 font-semibold">CNAME</span></div>
+            <div><span class="text-zinc-500">Destination:</span> <span class="text-zinc-900 dark:text-zinc-100">your-site.provider.com</span></div>
+          </div>
+          <p class="mt-3">The destination should be the default URL your hosting provider assigns to your site (e.g., <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">mysite.provider.app</code>).</p>
+          <p class="mt-2">Some providers use a dedicated CNAME target for custom domains instead of your site URL. Check your provider's documentation for the correct value.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Using A records</h2>
+          <p class="mb-3">If your hosting provider gives you an IP address instead of a hostname, use an A record:</p>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 font-mono text-xs space-y-2">
+            <div><span class="text-zinc-500">Record type:</span> <span class="text-lime-600 dark:text-lime-400 font-semibold">A</span></div>
+            <div><span class="text-zinc-500">Destination:</span> <span class="text-zinc-900 dark:text-zinc-100">123.45.67.89</span></div>
+          </div>
+          <p class="mt-3">A records point to a specific IP address. This is less common for modern hosting platforms but is used by some services and custom servers.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Common CNAME targets by provider</h2>
+          <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
+                  <th class="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-100">Provider</th>
+                  <th class="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-100">CNAME target</th>
+                </tr>
+              </thead>
+              <tbody class="font-mono text-xs">
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Vercel</td>
+                  <td class="px-4 py-3">cname.vercel-dns.com</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Netlify</td>
+                  <td class="px-4 py-3">your-site.netlify.app</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Cloudflare Pages</td>
+                  <td class="px-4 py-3">your-project.pages.dev</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">GitHub Pages</td>
+                  <td class="px-4 py-3">username.github.io</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Render</td>
+                  <td class="px-4 py-3">your-service.onrender.com</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Railway</td>
+                  <td class="px-4 py-3">your-service.up.railway.app</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Fly.io</td>
+                  <td class="px-4 py-3">your-app.fly.dev</td>
+                </tr>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-sans text-sm">Surge.sh</td>
+                  <td class="px-4 py-3">na-east1.surge.sh</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-sans text-sm">Firebase Hosting</td>
+                  <td class="px-4 py-3">your-project.web.app</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Adding the custom domain on your provider</h2>
+          <p>After configuring the DNS record on porfolio.dev, go to your hosting provider's dashboard and look for one of these options:</p>
+          <ul class="list-disc pl-5 space-y-1.5 mt-3">
+            <li><strong>"Custom domains"</strong> or <strong>"Domains"</strong> in settings</li>
+            <li><strong>"Add a domain"</strong> or <strong>"Connect domain"</strong></li>
+          </ul>
+          <p class="mt-3">Enter <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">yourusername.porfolio.dev</code> and save. The provider will verify the CNAME record and provision an SSL certificate automatically.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">SSL / HTTPS</h2>
+          <p>Most modern hosting providers automatically provision SSL certificates (usually via Let's Encrypt) once they verify the DNS record. This typically happens within minutes but can take up to 24 hours.</p>
+          <p class="mt-2">If your provider doesn't support automatic SSL, you will need to configure it manually or consider using a provider that does.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">General troubleshooting</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Subdomain not resolving:</strong> DNS propagation can take up to 24 hours. You can check propagation status with tools like <a href="https://dnschecker.org" target="_blank" rel="noopener" class="text-lime-600 dark:text-lime-400 hover:underline">dnschecker.org</a>.</li>
+            <li><strong>SSL errors or warnings:</strong> Wait for your hosting provider to provision the certificate. Clear your browser cache and try again.</li>
+            <li><strong>Wrong site showing:</strong> Verify the CNAME target is correct and that you added the right custom domain on your hosting provider.</li>
+            <li><strong>"Too many redirects" error:</strong> Check if your hosting provider's SSL mode is set correctly. Some providers require "Full" SSL mode when behind a CNAME.</li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+  </div>
+</Layout>

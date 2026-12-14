@@ -1,0 +1,8 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "porfolio-dev",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "not_found_handling": "404-page"
+  }
+}

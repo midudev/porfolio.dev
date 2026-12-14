@@ -1,0 +1,89 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
+import { breadcrumbJsonLd } from "@/lib/seo";
+
+const jsonLd = breadcrumbJsonLd([
+  { name: "Home", path: "/" },
+  { name: "Docs", path: "/docs" },
+  { name: "GitHub Pages", path: "/docs/github-pages" },
+]);
+---
+
+<Layout title="GitHub Pages — Docs — porfolio.dev" description="Step-by-step guide to connect your porfolio.dev subdomain to GitHub Pages. Configure CNAME records and custom domains in minutes." jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-16 lg:flex lg:gap-10">
+    <DocsNav current="github-pages" />
+
+    <article class="min-w-0 flex-1 max-w-2xl">
+      <div class="animate-fade-in-up">
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">GitHub Pages</h1>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-400">
+          Point your porfolio.dev subdomain to a GitHub Pages site.
+        </p>
+      </div>
+
+      <div class="animate-fade-in-up mt-10 space-y-8 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [animation-delay:100ms]">
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Prerequisites</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>A GitHub repository with GitHub Pages enabled</li>
+            <li>Your porfolio.dev account (sign in with GitHub)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Step 1 — Configure on porfolio.dev</h2>
+          <p class="mb-3">Go to your <a href="/dashboard" class="text-lime-600 dark:text-lime-400 hover:underline">Dashboard</a> and set up:</p>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 font-mono text-xs space-y-2">
+            <div><span class="text-zinc-500">Record type:</span> <span class="text-lime-600 dark:text-lime-400 font-semibold">CNAME</span></div>
+            <div><span class="text-zinc-500">Destination:</span> <span class="text-zinc-900 dark:text-zinc-100">yourusername.github.io</span></div>
+          </div>
+          <p class="mt-3">Replace <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">yourusername</code> with your actual GitHub username.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Step 2 — Add custom domain in GitHub</h2>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li>Go to your repository on GitHub</li>
+            <li>Navigate to <strong>Settings → Pages</strong></li>
+            <li>Under <strong>"Custom domain"</strong>, enter:
+              <div class="mt-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 px-4 py-2 font-mono text-xs">
+                yourusername.porfolio.dev
+              </div>
+            </li>
+            <li>Click <strong>"Save"</strong></li>
+            <li>Optionally, check <strong>"Enforce HTTPS"</strong> (recommended — may take a few minutes to become available)</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Alternative: Using A records</h2>
+          <p class="mb-3">If the CNAME approach doesn't work for your setup (e.g., you're using an apex domain configuration), you can use A records instead. Set record type to <strong>A</strong> and use one of GitHub's IP addresses:</p>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 font-mono text-xs space-y-1">
+            <div>185.199.108.153</div>
+            <div>185.199.109.153</div>
+            <div>185.199.110.153</div>
+            <div>185.199.111.153</div>
+          </div>
+          <p class="mt-3 text-xs text-zinc-500">Note: porfolio.dev only supports one A record per subdomain. Use <code class="font-mono bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 rounded-sm">185.199.108.153</code> as the primary option.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Step 3 — Wait for DNS propagation</h2>
+          <p>DNS changes typically propagate within a few minutes, but it can take up to 24 hours. You can verify your setup by visiting <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">yourusername.porfolio.dev</code> in your browser.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Troubleshooting</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>404 page:</strong> Make sure GitHub Pages is enabled in your repository settings and the source branch is correct.</li>
+            <li><strong>Certificate error:</strong> HTTPS enforcement can take up to 24 hours to provision. Wait and try again.</li>
+            <li><strong>Custom domain keeps resetting:</strong> Add a <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">CNAME</code> file at the root of your repository's publishing source containing <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">yourusername.porfolio.dev</code>.</li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+  </div>
+</Layout>

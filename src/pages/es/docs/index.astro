@@ -1,0 +1,130 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
+import ChevronRight from "@/components/ui/ChevronRight.svg";
+import GitHubIcon from "@/components/ui/GitHubIcon.svg";
+import VercelIcon from "@/components/ui/VercelIcon.svg";
+import NetlifyIcon from "@/components/ui/NetlifyIcon.svg";
+import CloudflareIcon from "@/components/ui/CloudflareIcon.svg";
+import RenderIcon from "@/components/ui/RenderIcon.svg";
+import RailwayIcon from "@/components/ui/RailwayIcon.svg";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import { useTranslations, localePath } from "@/i18n/utils";
+
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
+
+const jsonLd = breadcrumbJsonLd([
+  { name: "Inicio", path: localePath("/", locale) },
+  { name: "Docs", path: localePath("/docs", locale) },
+]);
+---
+
+<Layout title={t('docs.title')} description={t('docs.description')} jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-16 lg:flex lg:gap-10">
+    <DocsNav current="index" />
+
+    <article class="min-w-0 flex-1 max-w-2xl">
+      <div class="animate-fade-in-up">
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{t('docs.quickStart')}</h1>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-400">
+          Obtén tu subdominio gratuito <code class="font-mono text-sm bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">usuario.porfolio.dev</code> en menos de un minuto.
+        </p>
+      </div>
+
+      <div class="animate-fade-in-up mt-10 space-y-10 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [animation-delay:100ms]">
+
+        <section>
+          <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-zinc-100">Cómo funciona</h2>
+          <p>porfolio.dev crea un registro DNS que apunta <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">tuusuario.porfolio.dev</code> a tu proveedor de hosting. Luego configuras tu hosting para aceptar ese dominio personalizado. Eso es todo.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-zinc-100">Paso 1 — Inicia sesión</h2>
+          <p>Haz clic en <strong>"Iniciar sesión"</strong> en la cabecera y autentícate con tu cuenta de GitHub. Tu subdominio será tu nombre de usuario de GitHub.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-zinc-100">Paso 2 — Configura tu registro DNS</h2>
+          <p class="mb-4">En el <a href={localePath('/dashboard', locale)} class="text-lime-600 dark:text-lime-400 hover:underline">Panel de control</a>, elige el tipo de registro e introduce tu destino:</p>
+
+          <div class="overflow-x-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+            <table class="w-full text-left text-sm">
+              <thead>
+                <tr class="border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50">
+                  <th class="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-100">Tipo de registro</th>
+                  <th class="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-100">Cuándo usarlo</th>
+                  <th class="px-4 py-3 font-semibold text-zinc-900 dark:text-zinc-100">Valor de ejemplo</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-zinc-100 dark:border-zinc-800/50">
+                  <td class="px-4 py-3 font-mono font-medium text-zinc-900 dark:text-zinc-100">CNAME</td>
+                  <td class="px-4 py-3">La mayoría de proveedores de hosting (Vercel, Netlify, Cloudflare Pages, etc.)</td>
+                  <td class="px-4 py-3 font-mono text-xs">mysite.vercel.app</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-mono font-medium text-zinc-900 dark:text-zinc-100">A</td>
+                  <td class="px-4 py-3">Cuando necesitas apuntar a una dirección IP (algunas configuraciones de GitHub Pages, servidores propios)</td>
+                  <td class="px-4 py-3 font-mono text-xs">185.199.108.153</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-zinc-100">Paso 3 — Añade el dominio personalizado en tu hosting</h2>
+          <p class="mb-3">Después de guardar en porfolio.dev, ve a tu proveedor de hosting y añade <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">tuusuario.porfolio.dev</code> como dominio personalizado. Cada proveedor lo hace de forma diferente — consulta las guías a continuación.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-zinc-100">Paso 4 — ¡Listo!</h2>
+          <p>La propagación DNS normalmente tarda unos minutos, pero puede tardar hasta 24 horas. Una vez propagado, tu subdominio estará activo.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-4 text-lg font-semibold text-zinc-900 dark:text-zinc-100">Guías por plataforma</h2>
+          <p class="mb-4">Instrucciones detalladas paso a paso para cada proveedor de hosting:</p>
+          <ul class="grid gap-2 sm:grid-cols-2">
+            <li><a href={localePath('/docs/github-pages', locale)} class="flex items-center gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 px-4 py-3 transition-colors hover:border-lime-300 dark:hover:border-lime-500/30 hover:bg-lime-50/50 dark:hover:bg-lime-500/5">
+              <GitHubIcon class="size-5 shrink-0 text-zinc-700 dark:text-zinc-300" />
+              <span class="text-zinc-900 dark:text-zinc-100 font-medium">GitHub Pages</span>
+              <ChevronRight class="ml-auto size-4 text-zinc-400" />
+            </a></li>
+            <li><a href={localePath('/docs/vercel', locale)} class="flex items-center gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 px-4 py-3 transition-colors hover:border-lime-300 dark:hover:border-lime-500/30 hover:bg-lime-50/50 dark:hover:bg-lime-500/5">
+              <VercelIcon class="size-5 shrink-0 text-zinc-700 dark:text-zinc-300" />
+              <span class="text-zinc-900 dark:text-zinc-100 font-medium">Vercel</span>
+              <ChevronRight class="ml-auto size-4 text-zinc-400" />
+            </a></li>
+            <li><a href={localePath('/docs/netlify', locale)} class="flex items-center gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 px-4 py-3 transition-colors hover:border-lime-300 dark:hover:border-lime-500/30 hover:bg-lime-50/50 dark:hover:bg-lime-500/5">
+              <NetlifyIcon class="size-5 shrink-0 text-zinc-700 dark:text-zinc-300" />
+              <span class="text-zinc-900 dark:text-zinc-100 font-medium">Netlify</span>
+              <ChevronRight class="ml-auto size-4 text-zinc-400" />
+            </a></li>
+            <li><a href={localePath('/docs/cloudflare-pages', locale)} class="flex items-center gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 px-4 py-3 transition-colors hover:border-lime-300 dark:hover:border-lime-500/30 hover:bg-lime-50/50 dark:hover:bg-lime-500/5">
+              <CloudflareIcon class="size-5 shrink-0 text-zinc-700 dark:text-zinc-300" />
+              <span class="text-zinc-900 dark:text-zinc-100 font-medium">Cloudflare Pages</span>
+              <ChevronRight class="ml-auto size-4 text-zinc-400" />
+            </a></li>
+            <li><a href={localePath('/docs/render', locale)} class="flex items-center gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 px-4 py-3 transition-colors hover:border-lime-300 dark:hover:border-lime-500/30 hover:bg-lime-50/50 dark:hover:bg-lime-500/5">
+              <RenderIcon class="size-5 shrink-0 text-zinc-700 dark:text-zinc-300" />
+              <span class="text-zinc-900 dark:text-zinc-100 font-medium">Render</span>
+              <ChevronRight class="ml-auto size-4 text-zinc-400" />
+            </a></li>
+            <li><a href={localePath('/docs/railway', locale)} class="flex items-center gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 px-4 py-3 transition-colors hover:border-lime-300 dark:hover:border-lime-500/30 hover:bg-lime-50/50 dark:hover:bg-lime-500/5">
+              <RailwayIcon class="size-5 shrink-0 text-zinc-700 dark:text-zinc-300" />
+              <span class="text-zinc-900 dark:text-zinc-100 font-medium">Railway</span>
+              <ChevronRight class="ml-auto size-4 text-zinc-400" />
+            </a></li>
+            <li><a href={localePath('/docs/other', locale)} class="flex items-center gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 px-4 py-3 transition-colors hover:border-lime-300 dark:hover:border-lime-500/30 hover:bg-lime-50/50 dark:hover:bg-lime-500/5">
+              <span class="text-zinc-900 dark:text-zinc-100 font-medium">{t('docs.otherServices')}</span>
+              <ChevronRight class="ml-auto size-4 text-zinc-400" />
+            </a></li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+  </div>
+</Layout>

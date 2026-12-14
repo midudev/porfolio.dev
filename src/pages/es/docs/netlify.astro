@@ -1,0 +1,82 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import DocsNav from "@/components/docs/DocsNav.astro";
+import { breadcrumbJsonLd } from "@/lib/seo";
+import { useTranslations, localePath } from "@/i18n/utils";
+
+const locale = Astro.currentLocale;
+const t = useTranslations(locale);
+
+const jsonLd = breadcrumbJsonLd([
+  { name: "Inicio", path: localePath("/", locale) },
+  { name: "Docs", path: localePath("/docs", locale) },
+  { name: "Netlify", path: localePath("/docs/netlify", locale) },
+]);
+---
+
+<Layout title="Netlify — Docs — porfolio.dev" description="Guía paso a paso para conectar tu subdominio de porfolio.dev a Netlify. Configura un dominio personalizado para tu sitio de Netlify con CNAME." jsonLd={jsonLd}>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 pt-20 pb-16 lg:flex lg:gap-10">
+    <DocsNav current="netlify" />
+
+    <article class="min-w-0 flex-1 max-w-2xl">
+      <div class="animate-fade-in-up">
+        <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Netlify</h1>
+        <p class="mt-3 text-zinc-600 dark:text-zinc-400">
+          Apunta tu subdominio de porfolio.dev a un sitio de Netlify.
+        </p>
+      </div>
+
+      <div class="animate-fade-in-up mt-10 space-y-8 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 [animation-delay:100ms]">
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Requisitos previos</h2>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li>Un sitio desplegado en Netlify</li>
+            <li>Tu cuenta de porfolio.dev (inicia sesión con GitHub)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Paso 1 — Configura en porfolio.dev</h2>
+          <p class="mb-3">Ve a tu <a href={localePath('/dashboard', locale)} class="text-lime-600 dark:text-lime-400 hover:underline">Panel de control</a> y configura:</p>
+          <div class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4 font-mono text-xs space-y-2">
+            <div><span class="text-zinc-500">Tipo de registro:</span> <span class="text-lime-600 dark:text-lime-400 font-semibold">CNAME</span></div>
+            <div><span class="text-zinc-500">Destino:</span> <span class="text-zinc-900 dark:text-zinc-100">nombre-de-tu-sitio.netlify.app</span></div>
+          </div>
+          <p class="mt-3">Reemplaza <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">nombre-de-tu-sitio</code> con el nombre de tu sitio en Netlify. Lo encontrarás en el panel de Netlify — es la URL <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">.netlify.app</code> asignada a tu sitio.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Paso 2 — Añade el dominio personalizado en Netlify</h2>
+          <ol class="list-decimal pl-5 space-y-2">
+            <li>Ve a tu sitio en el <a href="https://app.netlify.com" target="_blank" rel="noopener" class="text-lime-600 dark:text-lime-400 hover:underline">Panel de Netlify</a></li>
+            <li>Navega a <strong>Domain management → Custom domains</strong></li>
+            <li>Haz clic en <strong>"Add a domain"</strong></li>
+            <li>Introduce tu subdominio:
+              <div class="mt-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 px-4 py-2 font-mono text-xs">
+                tuusuario.porfolio.dev
+              </div>
+            </li>
+            <li>Netlify puede mostrar una advertencia sobre la configuración DNS — haz clic en <strong>"Verify"</strong> o <strong>"Add domain"</strong> para continuar</li>
+            <li>Netlify aprovisionará automáticamente un certificado SSL</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Paso 3 — Verifica</h2>
+          <p>Espera unos minutos para la propagación DNS, luego visita <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">https://tuusuario.porfolio.dev</code> para confirmar que tu sitio está activo.</p>
+        </section>
+
+        <section>
+          <h2 class="mb-3 text-base font-semibold text-zinc-900 dark:text-zinc-100">Solución de problemas</h2>
+          <ul class="list-disc pl-5 space-y-2">
+            <li><strong>Advertencia "Check DNS configuration":</strong> Significa que el DNS aún no se ha propagado. Espera e inténtalo de nuevo — Netlify comprueba periódicamente.</li>
+            <li><strong>SSL no funciona:</strong> Netlify aprovisiona certificados a través de Let's Encrypt. Puede tardar hasta 24 horas después de la propagación DNS.</li>
+            <li><strong>Se muestra el sitio incorrecto:</strong> Asegúrate de que el destino del CNAME coincida exactamente con la URL <code class="font-mono text-xs bg-zinc-100 dark:bg-zinc-800 px-1.5 py-0.5 rounded-sm">.netlify.app</code> del sitio correcto.</li>
+          </ul>
+        </section>
+
+      </div>
+    </article>
+  </div>
+</Layout>
