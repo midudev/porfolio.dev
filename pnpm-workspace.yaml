@@ -1,0 +1,4 @@
+overrides:
+  'mdast-util-to-hast@13': 13.2.1
+  'domutils@3': 4.1.2
+  'css-what@>=6 <8.1.0': 8.1.0

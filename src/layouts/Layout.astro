@@ -2,7 +2,8 @@
 import "@fontsource-variable/onest";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { ViewTransitions } from "astro:transitions";
+import "../tailwind.css";
+import { ClientRouter } from "astro:transitions";
 
 interface Props {
   title: string;
@@ -15,7 +16,7 @@ const {
   description,
   title,
   image = "/porfolio.webp",
-  canonical = Astro.url.href,
+  canonical = new URL(Astro.url.pathname, Astro.site).href,
 } = Astro.props;
 
 const siteUrl = "https://porfolio.dev";
@@ -79,7 +80,7 @@ const jsonLd = {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="darkreader-lock" />
-    <ViewTransitions />
+    <ClientRouter />
   </head>
 
   <body class="relative text-black dark:text-white">
