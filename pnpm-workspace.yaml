@@ -12,3 +12,8 @@ minimumReleaseAgeExclude:
   - '@astrojs/cloudflare@15.0.0'
   - '@astrojs/vite-plugin-astro@0.1.6'
   - astro@7.5.1
+overrides:
+  'satori@0.32': 0.33.5
+  'css-what@>=6 <8.1.0': 8.1.0
+  'domutils@3': 4.1.2
+  'fflate@0.7': 0.7.5
