@@ -2,7 +2,7 @@
   "name": "porfolio-dev",
   "type": "module",
   "version": "0.0.1",
-  "packageManager": "pnpm@12.29.0",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -28,6 +28,13 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.3",
-    "cf": "^1.2.0"
+    "cf": "^1.4.0"
+  },
+  "trustedDependencies": ["esbuild", "sharp", "workerd"],
+  "overrides": {
+    "satori@0.32": "0.33.5",
+    "css-what@>=6 <8.1.0": "8.1.0",
+    "domutils@3": "4.1.2",
+    "fflate@0.7": "0.7.5"
   }
 }
